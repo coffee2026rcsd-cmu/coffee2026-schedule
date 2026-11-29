@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; connect-src https://script.google.com https://script.googleusercontent.com https://cdn.jsdelivr.net data: blob:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; worker-src 'self' blob:; form-action 'none'; base-uri 'none'">
+<meta name="theme-color" content="#f7f5f1">
+<link rel="icon" type="image/png" href="../brand/favicon.png">
+<title>Photo album · 3rd International Symposium on Coffee</title>
+<style>
+  :root{--bg:#f7f5f1;--surface:#fff;--soft:#efe9e1;--ink:#1d1a16;--ink-2:#4b443c;--ink-3:#7d746a;--line:#e8e2d9;--accent:#8a5a2b;--bad:#9b2c2c}
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--bg);color:var(--ink);font:16px/1.5 "Helvetica Neue",Helvetica,Arial,"Noto Sans Thai","PingFang SC","Microsoft YaHei",sans-serif;-webkit-tap-highlight-color:transparent}
+  button,input,textarea{font:inherit;color:inherit}
+  .wrap{max-width:1100px;margin:0 auto;padding:max(28px,env(safe-area-inset-top)) 22px 70px}
+  .top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+  .eyebrow{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+  .eyebrow a{color:inherit;text-decoration:none}
+  h1{font-size:32px;margin:8px 0 6px;line-height:1.15;font-weight:600;letter-spacing:-.015em}
+  .lead{color:var(--ink-2);margin:0;max-width:620px}
+  .langs{display:flex;gap:4px}
+  .langs button{white-space:nowrap;border:0;background:none;color:var(--ink-3);font-size:13px;padding:4px 8px;border-radius:999px;cursor:pointer}
+  .langs button[aria-pressed=true]{background:var(--soft);color:var(--ink)}
+  .btn{border:0;border-radius:999px;padding:12px 24px;font-weight:600;cursor:pointer;background:var(--ink);color:#fff;font-size:15px;text-decoration:none;display:inline-block}
+  .btn.acc{background:var(--accent)}
+  .btn.ghost{background:var(--surface);color:var(--ink)}
+  .btn.small{padding:8px 16px;font-size:14px}
+  .btn:disabled{opacity:.5;cursor:default}
+  .lnk{border:0;background:none;padding:0;color:var(--ink-2);font-weight:600;cursor:pointer;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+  .gate{max-width:560px;margin:9vh 0 0}
+  .gate h2{font-size:24px;font-weight:600;margin:0 0 10px;line-height:1.3}
+  .gate p{color:var(--ink-2);margin:0 0 14px}
+  .gate .steps{margin:22px 0 26px;padding:0;list-style:none;counter-reset:s}
+  .gate .steps li{counter-increment:s;padding:6px 0 6px 38px;position:relative;color:var(--ink-2)}
+  .gate .steps li:before{content:counter(s);position:absolute;left:0;top:5px;width:26px;height:26px;border-radius:50%;background:var(--soft);color:var(--accent);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
+  .small{font-size:13px;color:var(--ink-3)}
+  .btn.small{color:#fff}.btn.ghost.small{color:var(--ink)}
+  .err{color:var(--bad);font-size:14px;margin-top:12px;min-height:20px}
+  .spin{display:inline-block;width:16px;height:16px;border:2px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:r .8s linear infinite;vertical-align:-3px;margin-right:8px}
+  @keyframes r{to{transform:rotate(360deg)}}
+  .modes{display:flex;flex-wrap:wrap;gap:6px;margin:30px 0 4px}
+  .modes button{border:0;background:var(--soft);color:var(--ink-2);font-size:14.5px;padding:9px 18px;border-radius:999px;cursor:pointer}
+  .modes button[aria-pressed=true]{background:var(--ink);color:#fff}
+  .days{display:flex;flex-wrap:wrap;gap:4px 18px;margin:18px 0 0}
+  .days button{border:0;background:none;padding:4px 0;font-size:15px;color:var(--ink-3);cursor:pointer;border-bottom:2px solid transparent}
+  .days button[aria-pressed=true]{color:var(--ink);border-color:var(--accent)}
+  .count{color:var(--ink-3);font-size:14px;margin-top:6px}
+  .sec{padding:34px 0 0}
+  .sec .when{font-size:13px;color:var(--accent);font-weight:700;letter-spacing:.02em}
+  .sec h3{font-size:18px;font-weight:600;margin:2px 0 12px;line-height:1.35}
+  .sec h3 .n{color:var(--ink-3);font-weight:400;font-size:14px;margin-left:6px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:6px}
+  .ph{position:relative;aspect-ratio:1/1;background:var(--soft);border:0;padding:0;margin:0;cursor:zoom-in;overflow:hidden;border-radius:4px}
+  .ph img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .25s}
+  .ph img.in{opacity:1}
+  .ph .badge{position:absolute;left:6px;bottom:6px;background:rgba(255,255,255,.92);color:var(--accent);font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px}
+  .panel{max-width:620px;margin:26px 0 0}
+  .panel h2{font-size:21px;font-weight:600;margin:0 0 8px}
+  .panel p{color:var(--ink-2);margin:0 0 12px}
+  .consent{display:flex;gap:10px;align-items:flex-start;margin:16px 0 18px;font-size:14.5px;color:var(--ink-2);cursor:pointer}
+  .consent input{margin-top:4px;width:18px;height:18px;accent-color:var(--accent);flex:none}
+  .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .selfie{display:flex;gap:16px;align-items:center;margin:20px 0 0}
+  .selfie canvas{width:88px;height:88px;border-radius:50%;object-fit:cover;background:var(--soft)}
+  .q{width:100%;max-width:420px;padding:13px 18px;border-radius:999px;border:0;background:var(--surface);font-size:16px;outline:none}
+  .q:focus{box-shadow:0 0 0 2px var(--accent)}
+  .people{margin:14px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+  .people button{border:0;background:var(--surface);padding:8px 16px;border-radius:999px;cursor:pointer;font-size:14.5px}
+  .people button[aria-pressed=true]{background:var(--accent);color:#fff}
+  .note{font-size:13px;color:var(--ink-3);margin-top:14px;max-width:620px}
+  .foot{margin-top:70px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;color:var(--ink-3);max-width:760px}
+  .foot h4{font-size:13px;color:var(--ink-2);margin:0 0 6px;font-weight:700}
+  .foot p{margin:0 0 10px}
+  .viewer{position:fixed;inset:0;background:rgba(20,18,15,.96);z-index:20;display:flex;flex-direction:column}
+  .viewer .bar{display:flex;align-items:center;gap:10px;padding:max(12px,env(safe-area-inset-top)) 16px 12px;color:#fff}
+  .viewer .bar .grow{flex:1;font-size:13.5px;color:#cfc7bd;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .viewer .bar button,.viewer .bar a{border:0;background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:8px 16px;font-size:14px;cursor:pointer;font-weight:600;text-decoration:none}
+  .viewer .stage{flex:1;display:flex;align-items:center;justify-content:center;position:relative;min-height:0}
+  .viewer .stage img{max-width:100%;max-height:100%;object-fit:contain;user-select:none}
+  .viewer .nav{position:absolute;top:50%;transform:translateY(-50%);border:0;background:rgba(255,255,255,.12);color:#fff;width:46px;height:46px;border-radius:50%;font-size:22px;cursor:pointer}
+  .viewer .prev{left:14px}.viewer .next{right:14px}
+  .viewer .msg{color:#cfc7bd}
+  .viewer.busy .stage:after{content:'';position:absolute;right:18px;bottom:18px;width:18px;height:18px;border:2px solid rgba(255,255,255,.25);border-top-color:#fff;border-radius:50%;animation:r .8s linear infinite}
+  .report{position:fixed;inset:0;background:rgba(20,18,15,.5);z-index:30;display:flex;align-items:center;justify-content:center;padding:20px}
+  .report .box{background:var(--bg);border-radius:18px;padding:24px;max-width:440px;width:100%}
+  .report h3{margin:0 0 8px;font-size:19px}
+  .report textarea{width:100%;min-height:90px;border:0;border-radius:12px;padding:12px;background:var(--surface);outline:none;margin:8px 0 14px}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;pointer-events:none;background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;transition:transform .2s,opacity .2s;z-index:40}
+  .toast.on{transform:translateX(-50%);opacity:1}
+  [hidden]{display:none!important}
+  @media (max-width:640px){
+    h1{font-size:26px}
+    .grid{grid-template-columns:repeat(3,1fr);gap:3px}
+    .ph{border-radius:2px}
+    .viewer .nav{display:none}
+    .modes button{padding:8px 14px;font-size:14px}
+    .top{flex-direction:column-reverse;gap:6px}
+    .langs{align-self:flex-end}
+    .viewer .bar{flex-wrap:wrap}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <div class="eyebrow"><a href="../">3rd International Symposium on Coffee · 27–28 Nov 2026</a></div>
+      <h1 data-t="title">Photo album</h1>
+    </div>
+    <div class="langs" id="langs"><button data-l="en">EN</button><button data-l="th">ไทย</button><button data-l="zh">中文</button></div>
+  </div>
+
+  <div id="loading" class="gate"><span class="spin"></span><span data-t="loading">Opening the album…</span></div>
+
+  <div id="closed" class="gate" hidden>
+    <h2 data-t="closedH">The album is not open yet</h2>
+    <p data-t="closedP">The photographers are still sorting the pictures. Please come back in a few days.</p>
+  </div>
+
+  <div id="gate" class="gate" hidden>
+    <h2 data-t="gateH">Share your thoughts, then find your photos</h2>
+    <p data-t="gateP">The album opens after the short symposium evaluation. It asks no name or email.</p>
+    <ol class="steps">
+      <li data-t="step1">Fill in the evaluation (about 5 minutes).</li>
+      <li data-t="step2">At the end you come straight back here.</li>
+      <li data-t="step3">This device then remembers you — no sign-in, no email.</li>
+    </ol>
+    <div class="err" id="gateErr" style="margin:0 0 16px"></div>
+    <a class="btn acc" id="toForm" href="#" rel="noopener" data-t="startEval">Start the evaluation</a>
+    <p class="small" style="margin-top:18px" data-t="gateNote">Already done it on this device? The album opens by itself. On another device, open the album with the link you were sent at the end of the form, or fill in the form there.</p>
+  </div>
+
+  <div id="wait" class="gate" hidden>
+    <h2 id="waitH" data-t="waitH">Thank you for the evaluation</h2>
+    <p><span class="spin"></span><span data-t="waitP">Opening the album for this device…</span></p>
+    <div class="err" id="waitErr"></div>
+  </div>
+
+  <div id="album" hidden>
+    <p class="lead"><span id="albumLead"></span> <button class="lnk" id="other" data-t="otherDev">Open on another device</button></p>
+    <div class="modes" id="modes">
+      <button data-m="browse" data-t="mBrowse">By session</button>
+      <button data-m="face" data-t="mFace" id="mFace">Find my face</button>
+      <button data-m="name" data-t="mName" id="mName">Name tag</button>
+    </div>
+
+    <div id="vBrowse">
+      <div class="days" id="days"></div>
+      <div id="secs"></div>
+    </div>
+
+    <div id="vFace" hidden>
+      <div class="panel">
+        <h2 data-t="faceH">Find photos of yourself</h2>
+        <p data-t="faceP1">Take a selfie or choose a clear photo of your face. Your browser measures the face on this device; the picture itself is never uploaded. Only a set of numbers describing the face is sent once to compare with the album, and it is not kept.</p>
+        <p class="small" id="faceUntil"></p>
+        <label class="consent"><input type="checkbox" id="consent"><span data-t="consent">I agree that my face is compared with the faces in this album, for this search only.</span></label>
+        <div class="row">
+          <label class="btn acc" id="pickSelfie" aria-disabled="true"><span data-t="takeSelfie">Take a selfie</span><input type="file" accept="image/*" capture="user" id="fSelfie" hidden></label>
+          <label class="btn ghost" id="pickPhoto"><span data-t="choosePhoto">Choose a photo</span><input type="file" accept="image/*" id="fPhoto" hidden></label>
+        </div>
+        <div class="selfie" id="selfieBox" hidden><canvas id="selfieCv" width="176" height="176"></canvas><div id="faceStatus" class="small"></div></div>
+        <div class="err" id="faceErr"></div>
+      </div>
+      <div id="faceRes"></div>
+    </div>
+
+    <div id="vName" hidden>
+      <div class="panel">
+        <h2 data-t="nameH">Search by name tag</h2>
+        <p data-t="nameP">Finds photos where a printed name tag could be read. Small or turned tags are often missed, so browse by session as well.</p>
+        <input class="q" id="q" type="search" autocomplete="off" data-ph="namePh" placeholder="Type a name">
+        <div class="people" id="people"></div>
+      </div>
+      <div id="nameRes"></div>
+    </div>
+
+    <div class="foot">
+      <h4 data-t="privH">Your privacy</h4>
+      <p data-t="priv1">The photos are kept in a private folder of the organizers and shown only on this page, to devices that completed the evaluation. Please do not repost photos of other people without asking them.</p>
+      <p id="priv2"></p>
+      <p data-t="priv3">See a photo of yourself you would rather not have here? Open it and choose “Ask to remove” — the organizers will take it down.</p>
+      <p><button class="lnk" id="other2" data-t="otherDev">Open on another device</button> &nbsp;·&nbsp; <button class="lnk" id="forget" data-t="forget">Forget this device</button></p>
+    </div>
+  </div>
+</div>
+
+<div class="viewer" id="viewer" hidden>
+  <div class="bar">
+    <div class="grow" id="vCap"></div>
+    <button id="vDl" data-t="download">Download</button>
+    <button id="vRep" data-t="report">Ask to remove</button>
+    <button id="vClose" aria-label="Close">✕</button>
+  </div>
+  <div class="stage"><img id="vImg" alt=""><div class="msg" id="vMsg"></div>
+    <button class="nav prev" id="vPrev" aria-label="Previous">‹</button><button class="nav next" id="vNext" aria-label="Next">›</button></div>
+</div>
+<div class="report" id="xfer" hidden>
+  <div class="box" style="text-align:center">
+    <h3 data-t="xferBoxH">Open the album on another device</h3>
+    <p class="small" data-t="xferBoxP">Scan this with the other device’s camera, or send it the link.</p>
+    <img id="xQr" alt="" style="width:220px;height:220px;image-rendering:pixelated;margin:6px auto 10px;display:block;background:#fff;border-radius:10px">
+    <div class="row" style="justify-content:center"><input id="xLink" readonly class="q" style="max-width:100%;font-size:13px;padding:10px 14px"></div>
+    <p class="small" id="xNote" style="margin:12px 0 16px"></p>
+    <div class="row" style="justify-content:center"><button class="btn small" id="xCopy" data-t="copy">Copy link</button><button class="btn ghost small" id="xClose" data-t="close">Close</button></div>
+  </div>
+</div>
+<div class="report" id="report" hidden>
+  <div class="box">
+    <h3 data-t="repH">Ask to remove this photo</h3>
+    <p class="small" data-t="repP">The organizers will hide it from the album. Tell us why if you like (optional) — please do not write your name or email.</p>
+    <textarea id="repWhy" maxlength="300"></textarea>
+    <div class="row"><button class="btn small" id="repSend" data-t="send">Send</button><button class="btn ghost small" id="repCancel" data-t="cancel">Cancel</button></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  'use strict';
+  var API = 'https://script.google.com/macros/s/AKfycbxX_SZjeewSaR6e5FmH4Kvwq-iw9PWhLZSzk18p_3Hp5ATs8v8xcxHJqdWfollVmS0m/exec';
+  var LIB = window.PHOTO_LIB || { human: 'https://cdn.jsdelivr.net/npm/@vladmandic/human@3.3.6/dist/human.esm.js', models: 'https://cdn.jsdelivr.net/npm/@vladmandic/human@3.3.6/models/' };
+  var KEY = 'isc26-photo-pass', DEVK = 'isc26-photo-dev', LANGK = 'isc26-lang';
+  var T = {
+    en: {},
+    th: { title: 'อัลบั้มภาพ', loading: 'กำลังเปิดอัลบั้ม…', closedH: 'อัลบั้มยังไม่เปิด', closedP: 'ช่างภาพกำลังคัดภาพอยู่ โปรดกลับมาอีกครั้งในอีกไม่กี่วัน',
+      gateH: 'ร่วมประเมินงาน แล้วค้นหาภาพของคุณ', gateP: 'อัลบั้มจะเปิดหลังทำแบบประเมินสั้น ๆ ซึ่งไม่ถามชื่อหรืออีเมล',
+      step1: 'ทำแบบประเมิน (ประมาณ 5 นาที)', step2: 'เมื่อส่งแล้วจะกลับมาที่หน้านี้ทันที', step3: 'เครื่องนี้จะจำไว้ ไม่ต้องลงชื่อเข้าใช้ ไม่ต้องใช้อีเมล',
+      startEval: 'เริ่มทำแบบประเมิน', gateNote: 'ถ้าเคยทำบนเครื่องนี้แล้ว อัลบั้มจะเปิดเอง หากใช้อีกเครื่อง ให้เปิดด้วยลิงก์ที่ได้ตอนท้ายแบบประเมิน หรือทำแบบประเมินบนเครื่องนั้น',
+      waitH: 'ขอบคุณที่ร่วมประเมิน', waitP: 'กำลังเปิดอัลบั้มให้เครื่องนี้…', mBrowse: 'ตามช่วงงาน', mFace: 'ค้นหาจากใบหน้า', mName: 'ป้ายชื่อ',
+      faceH: 'ค้นหาภาพที่มีคุณ', faceP1: 'ถ่ายเซลฟี่หรือเลือกภาพที่เห็นหน้าชัด เบราว์เซอร์จะวัดลักษณะใบหน้าบนเครื่องนี้ ตัวภาพไม่ถูกอัปโหลด มีเพียงชุดตัวเลขที่บอกลักษณะใบหน้าส่งไปเทียบกับอัลบั้มครั้งเดียวและไม่ถูกเก็บไว้',
+      consent: 'ฉันยินยอมให้นำใบหน้าของฉันไปเทียบกับใบหน้าในอัลบั้มนี้ เฉพาะการค้นหาครั้งนี้', takeSelfie: 'ถ่ายเซลฟี่', choosePhoto: 'เลือกภาพ',
+      nameH: 'ค้นหาจากป้ายชื่อ', nameP: 'ค้นหาภาพที่อ่านป้ายชื่อแบบพิมพ์ได้ ป้ายที่เล็กหรือเอียงมักอ่านไม่ได้ จึงควรดูตามช่วงงานด้วย', namePh: 'พิมพ์ชื่อ',
+      privH: 'ความเป็นส่วนตัวของคุณ', priv1: 'ภาพเก็บอยู่ในโฟลเดอร์ส่วนตัวของผู้จัดงาน และแสดงเฉพาะในหน้านี้กับเครื่องที่ทำแบบประเมินแล้ว โปรดอย่านำภาพของผู้อื่นไปเผยแพร่ต่อโดยไม่ขออนุญาต',
+      priv3: 'หากพบภาพของตัวเองที่ไม่ต้องการให้อยู่ในอัลบั้ม เปิดภาพแล้วเลือก “ขอให้นำออก” ผู้จัดงานจะนำภาพออก', forget: 'ลืมเครื่องนี้',
+      download: 'ดาวน์โหลด', report: 'ขอให้นำออก', repH: 'ขอให้นำภาพนี้ออก', repP: 'ผู้จัดงานจะซ่อนภาพนี้จากอัลบั้ม จะบอกเหตุผลด้วยก็ได้ (ไม่บังคับ) โปรดอย่าใส่ชื่อหรืออีเมล', send: 'ส่ง', cancel: 'ยกเลิก',
+      allDays: 'ทั้งหมด', other: 'ช่วงอื่น ๆ', photos: 'ภาพ', likely: 'น่าจะเป็นคุณ', maybe: 'อาจเป็นคุณ', none: 'ไม่พบภาพที่ตรงกับใบหน้านี้ ลองใช้ภาพที่หน้าตรงและสว่างกว่านี้ หรือดูตามช่วงงาน',
+      noFace: 'ไม่พบใบหน้าในภาพนี้ ลองภาพที่หน้าตรงและเห็นชัด', measuring: 'กำลังวัดใบหน้าบนเครื่องนี้…', loadingModel: 'กำลังโหลดตัววัดใบหน้า (ครั้งแรกประมาณ 10 MB)…', comparing: 'กำลังเทียบกับอัลบั้ม…',
+      stayed: 'ภาพของคุณอยู่บนเครื่องนี้เท่านั้น', needConsent: 'โปรดทำเครื่องหมายยินยอมก่อน', noPeople: 'ไม่พบชื่อนี้บนป้ายชื่อในภาพ', sent: 'ส่งคำขอแล้ว ขอบคุณ',
+      otherDev: 'เปิดบนอุปกรณ์อื่น', xferH: 'กำลังเปิดอัลบั้มบนเครื่องนี้', xferBoxH: 'เปิดอัลบั้มบนอุปกรณ์อื่น', xferBoxP: 'สแกนด้วยกล้องของอีกเครื่อง หรือส่งลิงก์นี้ไปที่เครื่องนั้น',
+      staffNote: 'ลิงก์ทีมงาน: เปิดไปแล้ว {u} จาก {n} เครื่อง', staffUntil: 'ใช้ได้ถึง {d}', copy: 'คัดลอกลิงก์', close: 'ปิด', copied: 'คัดลอกลิงก์แล้ว', xferNote: 'ใช้ได้ {m} นาที · แบบประเมินนี้เปิดอัลบั้มไปแล้ว {u} จาก {n} เครื่อง',
+      forgetQ: 'ลืมเครื่องนี้? จะต้องเปิดอัลบั้มใหม่ด้วยลิงก์ท้ายแบบประเมิน', lead: '{n} ภาพจากสองวันของงาน', faceUntil: 'ข้อมูลใบหน้าของภาพในอัลบั้มจะถูกลบในวันที่ {d} หลังจากนั้นจะค้นหาจากใบหน้าไม่ได้',
+      priv2: 'การค้นหาจากใบหน้า: ใบหน้าในอัลบั้มถูกวัดเป็นตัวเลขโดยเครื่องของผู้จัดงาน (ไม่ใช้บริการคลาวด์) เก็บแยกในไฟล์ส่วนตัว และจะลบทั้งหมดในวันที่ {d}', faceOff: 'การค้นหาจากใบหน้าปิดอยู่' },
+    zh: { title: '相册', loading: '正在打开相册…', closedH: '相册尚未开放', closedP: '摄影师正在整理照片，请过几天再来。',
+      gateH: '完成评估，即可查找您的照片', gateP: '完成简短的研讨会评估后即可打开相册。评估不询问姓名或电子邮箱。',
+      step1: '填写评估（约 5 分钟）。', step2: '提交后会自动回到本页。', step3: '本设备会记住您——无需登录，无需邮箱。', startEval: '开始评估',
+      gateNote: '如已在本设备完成，相册会自动打开。在其他设备上，请使用表单结尾的链接，或在该设备上填写表单。',
+      waitH: '感谢您的评估', waitP: '正在为本设备打开相册…', mBrowse: '按场次', mFace: '人脸查找', mName: '姓名牌',
+      faceH: '查找有您的照片', faceP1: '请自拍或选择一张清晰的正脸照片。浏览器在本设备上测量人脸，照片本身不会上传；只有一组描述人脸的数字会发送一次用于比对，且不会保存。',
+      consent: '我同意将我的脸与本相册中的人脸进行比对，仅用于本次查找。', takeSelfie: '自拍', choosePhoto: '选择照片',
+      nameH: '按姓名牌查找', nameP: '查找能读出印刷姓名牌的照片。较小或倾斜的姓名牌常会漏读，请同时按场次浏览。', namePh: '输入姓名',
+      privH: '您的隐私', priv1: '照片保存在主办方的私人文件夹中，仅在本页向已完成评估的设备显示。未经同意请勿转发他人的照片。',
+      priv3: '如果看到不希望出现的本人照片，请打开照片并选择“请求移除”，主办方会将其撤下。', forget: '忘记本设备',
+      download: '下载', report: '请求移除', repH: '请求移除这张照片', repP: '主办方会将其从相册中隐藏。可说明原因（选填）——请勿填写姓名或邮箱。', send: '发送', cancel: '取消',
+      allDays: '全部', other: '其他时段', photos: '张照片', likely: '很可能是您', maybe: '可能是您', none: '没有找到与此人脸匹配的照片。请尝试更正面、更明亮的照片，或按场次浏览。',
+      noFace: '照片中未找到人脸，请尝试清晰的正脸照片。', measuring: '正在本设备上测量人脸…', loadingModel: '正在加载人脸测量工具（首次约 10 MB）…', comparing: '正在与相册比对…',
+      stayed: '您的照片仅保留在本设备上。', needConsent: '请先勾选同意。', noPeople: '照片中的姓名牌上没有找到这个名字。', sent: '已发送，谢谢。',
+      otherDev: '在其他设备上打开', xferH: '正在本设备上打开相册', xferBoxH: '在其他设备上打开相册', xferBoxP: '用另一台设备的相机扫描，或把链接发送到该设备。',
+      staffNote: '工作人员链接：已在 {n} 台设备中的 {u} 台上打开。', staffUntil: '有效期至 {d}。', copy: '复制链接', close: '关闭', copied: '链接已复制', xferNote: '{m} 分钟内有效。此评估已在 {n} 台设备中的 {u} 台上打开相册。',
+      forgetQ: '忘记本设备？之后需要用表单结尾的链接重新打开相册。', lead: '两天活动的 {n} 张照片', faceUntil: '相册中的人脸数据将于 {d} 删除，此后无法再按人脸查找。',
+      priv2: '人脸查找：相册中的人脸由主办方的电脑测量为数字（不使用云服务），单独保存在私人文件中，并将于 {d} 全部删除。', faceOff: '人脸查找已关闭' }
+  };
+  var EN = { allDays: 'All', other: 'Other moments', photos: 'photos', likely: 'Very likely you', maybe: 'Maybe you',
+    none: 'No photos matched this face. Try a brighter photo looking at the camera, or browse by session.', noFace: 'No face was found in this picture. Please try a clear photo of your face.',
+    measuring: 'Measuring the face on this device…', loadingModel: 'Loading the face tool (about 10 MB the first time)…', comparing: 'Comparing with the album…',
+    stayed: 'Your picture stayed on this device.', needConsent: 'Please tick the agreement first.', noPeople: 'No name tag with this name was read in the photos.', sent: 'Sent — thank you.',
+    staffNote: 'Staff link: opened on {u} of {n} devices.', staffUntil: 'Works until {d}.',
+    xferNote: 'Works for {m} minutes. This evaluation has opened the album on {u} of {n} devices.', copied: 'Link copied',
+    forgetQ: 'Forget this device? You will need the link from the end of the evaluation to open the album again.', lead: '{n} photos from the two days of the symposium.',
+    faceUntil: 'The face data of the album will be deleted on {d}; face search ends then.',
+    priv2: 'Face search: the faces in the album were measured as numbers on the organizers’ own computer (no cloud service), are kept in a separate private file, and will all be deleted on {d}.', faceOff: 'Face search is off.' };
+  var lang = 'en';
+  try { lang = localStorage.getItem(LANGK) || ((navigator.language || '').slice(0, 2) === 'th' ? 'th' : (navigator.language || '').slice(0, 2) === 'zh' ? 'zh' : 'en'); } catch (e) {}
+  function t(k, v) { var s = (T[lang] && T[lang][k]) || EN[k] || (document.querySelector('[data-t="' + k + '"]') || {}).__en || k; if (v) Object.keys(v).forEach(function (x) { s = s.split('{' + x + '}').join(v[x]); }); return s; }
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function show(id) { ['loading', 'closed', 'gate', 'wait', 'album'].forEach(function (x) { $(x).hidden = x !== id; }); }
+  var toastT; function toast(m) { var e = $('toast'); e.textContent = m; e.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(function () { e.classList.remove('on'); }, 2600); }
+  function store(k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
+  function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  /* At most 3 requests at a time from one page (the script runs only so many at once for everyone), and a read that
+     fails on the network or because the script is busy is tried again once. */
+  var RUNNING = 0, QUEUE = [], READ_OPS = { photoInfo: 1, photoHome: 1, photoPack: 1, photoThumbs: 1, photoView: 1, photoName: 1, photoOriginal: 1 };
+  function call(req) {
+    return new Promise(function (ok, no) { QUEUE[req.op === 'photoView' && !req.pre ? 'unshift' : 'push']({ req: req, ok: ok, no: no, tries: 0 }); pump(); });
+  }
+  function pump() {
+    while (RUNNING < 3 && QUEUE.length) (function (job) {
+      RUNNING++;
+      var body = Object.assign({}, job.req); delete body.pre;
+      fetch(API, { method: 'POST', body: JSON.stringify(body), credentials: 'omit', referrerPolicy: 'no-referrer' })
+        .then(function (r) { return r.json(); })
+        .then(function (r) {
+          if (r && !r.ok && READ_OPS[job.req.op] && job.tries < 1 && /simultaneous|invoked too many|service (error|unavailable)|server error|busy with another/i.test(String(r.error || ''))) throw new Error('retry');
+          RUNNING--; job.ok(r); pump();
+        })
+        .catch(function (e) {
+          RUNNING--;
+          if (READ_OPS[job.req.op] && job.tries < 1) { job.tries++; setTimeout(function () { QUEUE.push(job); pump(); }, 1500); }
+          else job.no(e);
+          pump();
+        });
+    })(QUEUE.shift());
+  }
+  function device() {
+    var d = load(DEVK);
+    if (!d || !/^[A-Za-z0-9_-]{16,64}$/.test(d)) {
+      var a = new Uint8Array(24); crypto.getRandomValues(a);
+      d = btoa(String.fromCharCode.apply(null, a)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      store(DEVK, d);
+    }
+    return d;
+  }
+
+  /* ---- language ---- */
+  document.querySelectorAll('[data-t]').forEach(function (e) { e.__en = e.textContent; });
+  function applyLang() {
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-t]').forEach(function (e) {
+      var k = e.getAttribute('data-t'), v = (T[lang] && T[lang][k]) || e.__en;
+      if (e.tagName === 'LABEL' || e.children.length) { var sp = e.querySelector('span[data-t]'); if (!sp) e.firstChild.textContent = v; } else e.textContent = v;
+    });
+    document.querySelectorAll('[data-ph]').forEach(function (e) { e.placeholder = t(e.getAttribute('data-ph')) === e.getAttribute('data-ph') ? 'Type a name' : t(e.getAttribute('data-ph')); });
+    document.querySelectorAll('#langs button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-l') === lang); });
+    if (HOME) renderAll();
+  }
+  $('langs').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; lang = b.getAttribute('data-l'); store(LANGK, lang); applyLang(); });
+
+  /* ---- opening ---- */
+  var INFO = null, HOME = null, PASS = load(KEY);
+  var sid = (new URLSearchParams(location.search).get('sid') || '').trim(), xfer = (new URLSearchParams(location.search).get('x') || '').trim(), grp = (new URLSearchParams(location.search).get('g') || '').trim();
+  function info() {
+    return call({ op: 'photoInfo' }).then(function (r) { INFO = r; if (r && r.formUrl) $('toForm').href = r.formUrl; return r; });
+  }
+  function start() {
+    // a device that is already in goes straight to the album (one round trip, not two); the form link is fetched only if needed
+    if (PASS && !sid && !xfer && !grp) return openAlbum();
+    info().then(function (r) {
+      if (!r || !r.on) { show('closed'); return; }
+      if (sid || xfer || grp) return askPass(0);
+      if (PASS) return openAlbum();
+      show('gate');
+    }).catch(function () { show('closed'); $('closed').querySelector('p').textContent = 'The album could not be reached. Please check your connection and reload.'; });
+  }
+  function askPass(n) {
+    show('wait');
+    $('waitH').textContent = t(xfer || grp ? 'xferH' : 'waitH'); $('waitErr').textContent = '';
+    call(grp ? { op: 'photoPass', g: grp, dev: device() } : xfer ? { op: 'photoPass', x: xfer, dev: device() } : { op: 'photoPass', sid: sid, dev: device() }).then(function (r) {
+      if (r && r.ok && r.token) {
+        PASS = r.token; store(KEY, PASS);
+        try { history.replaceState(null, '', location.pathname); } catch (e) {}
+        sid = ''; xfer = ''; grp = ''; openAlbum(); return;
+      }
+      if (xfer || grp) {   // a link from another device: no waiting — open the album here if this device already has it, else the evaluation
+        try { history.replaceState(null, '', location.pathname); } catch (e) {}
+        xfer = ''; grp = '';
+        if (PASS) { openAlbum(); toast((r && r.error) || ''); return; }
+        show('gate'); $('gateErr').textContent = (r && r.error) || ''; return;
+      }
+      if (r && r.ok && r.pending && n < 40) { setTimeout(function () { askPass(n + 1); }, n < 10 ? 2500 : 5000); return; }
+      $('waitErr').textContent = (r && r.error) || 'The evaluation was not found yet. Please reload this page in a minute.';
+    }).catch(function () { if (n < 40) setTimeout(function () { askPass(n + 1); }, 4000); });
+  }
+  function passGone(r) {
+    if (r && r.pass) {
+      PASS = null; store(KEY, null); show('gate'); $('gateErr').textContent = /staff link/i.test(r.error || '') ? r.error : '';
+      if (!INFO) info().then(function (x) { if (!x || !x.on) show('closed'); });
+      return true;
+    }
+    return false;
+  }
+  function openAlbum() {
+    show('loading');
+    call({ op: 'photoHome', token: PASS }).then(function (r) {
+      if (passGone(r)) return;
+      if (!r || !r.ok) { show('closed'); if (r && r.error) $('closed').querySelector('p').textContent = r.error; return; }
+      HOME = r;
+      r.photos.forEach(function (p, i) { p.ix = i; });
+      if (r.t0) { Object.keys(r.t0).forEach(function (id) { THUMB[id] = 'data:image/jpeg;base64,' + r.t0[id]; }); PACKS[r.k0] = Promise.resolve(); }   // the first screen's thumbnails came with the list
+      show('album'); renderAll();
+    }).catch(function () { show('closed'); });
+  }
+
+  /* ---- thumbnails, by pack ---- */
+  var THUMB = {}, PACKS = {};
+  function pack(k) {
+    if (PACKS[k]) return PACKS[k];
+    PACKS[k] = call({ op: 'photoPack', token: PASS, n: k, key: HOME.packs[k] }).then(function (r) {
+      if (passGone(r)) return;
+      if (r && r.changed) { PACKS = {}; openAlbum(); return; }
+      if (!r || !r.ok) { delete PACKS[k]; return; }
+      if (r && r.ok) Object.keys(r.t).forEach(function (id) { THUMB[id] = 'data:image/jpeg;base64,' + r.t[id]; });
+      paintThumbs();
+    }).catch(function () { delete PACKS[k]; });
+    return PACKS[k];
+  }
+  function thumbsFor(ids) {
+    var need = ids.filter(function (id) { return !THUMB[id]; });
+    if (!need.length) return Promise.resolve();
+    return call({ op: 'photoThumbs', token: PASS, ids: need.slice(0, 60) }).then(function (r) {
+      if (passGone(r)) return;
+      if (r && r.ok) Object.keys(r.t).forEach(function (id) { THUMB[id] = 'data:image/jpeg;base64,' + r.t[id]; });
+      paintThumbs();
+    });
+  }
+  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (!e.isIntersecting) return; io.unobserve(e.target); var p = byId[e.target.getAttribute('data-i')]; if (p) { if (THUMB[p.i]) paintOne(e.target); else pack(p.k); } });
+  }, { rootMargin: '600px 0px' }) : null;
+  function paintOne(btn) {
+    var id = btn.getAttribute('data-i'), img = btn.querySelector('img');
+    if (THUMB[id] && !img.src) { img.onload = function () { img.classList.add('in'); }; img.src = THUMB[id]; }
+  }
+  function paintThumbs() { document.querySelectorAll('.ph[data-i]').forEach(paintOne); }
+  var byId = {};
+  function tile(p, badge) {
+    return '<button class="ph" data-i="' + esc(p.i) + '" aria-label="' + esc((p.l || '') + ' ' + (p.t || '')) + '"><img alt="">' + (badge ? '<span class="badge">' + esc(badge) + '</span>' : '') + '</button>';
+  }
+  function watch(root) { root.querySelectorAll('.ph[data-i]').forEach(function (b) { if (THUMB[b.getAttribute('data-i')]) paintOne(b); else if (io) io.observe(b); else pack(byId[b.getAttribute('data-i')].k); }); }
+
+  /* ---- browse ---- */
+  var MODE = 'browse', DAY = '', LIST = [];
+  function dayDate(k) { var d = (HOME.days || []).filter(function (x) { return x.key === k; })[0]; return d ? d.date.replace(/ 20\d\d$/, '') : k; }
+  function renderAll() {
+    byId = {}; HOME.photos.forEach(function (p) { byId[p.i] = p; });
+    $('albumLead').textContent = t('lead', { n: HOME.photos.length });
+    $('mFace').hidden = !HOME.face; $('mName').hidden = !HOME.tags;
+    if ((MODE === 'face' && !HOME.face) || (MODE === 'name' && !HOME.tags)) MODE = 'browse';
+    $('modes').hidden = !HOME.face && !HOME.tags;
+    document.querySelectorAll('#modes button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-m') === MODE); });
+    $('vBrowse').hidden = MODE !== 'browse'; $('vFace').hidden = MODE !== 'face'; $('vName').hidden = MODE !== 'name';
+    $('faceUntil').textContent = HOME.face ? t('faceUntil', { d: HOME.faceUntil }) : '';
+    $('priv2').textContent = HOME.face ? t('priv2', { d: HOME.faceUntil }) : t('faceOff');
+    var days = []; HOME.photos.forEach(function (p) { if (p.d && days.indexOf(p.d) === -1) days.push(p.d); });
+    $('days').innerHTML = '<button data-d="">' + esc(t('allDays')) + '</button>' + (HOME.days || []).filter(function (d) { return days.indexOf(d.key) !== -1; })
+      .map(function (d) { return '<button data-d="' + esc(d.key) + '">' + esc(dayDate(d.key)) + '</button>'; }).join('');
+    document.querySelectorAll('#days button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-d') === DAY); });
+    if (MODE === 'browse') renderBrowse();
+  }
+  function renderBrowse() {
+    var groups = [], key = {};
+    HOME.photos.forEach(function (p) {
+      if (DAY && p.d !== DAY) return;
+      var k = p.d + '|' + (p.m >= 0 ? p.m + '|' + p.l : 'x');
+      if (!key[k]) {
+        var m = HOME.moments.filter(function (x) { return x.i === p.m; })[0];
+        key[k] = { d: p.d, when: m ? (DAY ? '' : dayDate(p.d) + ' · ') + m.s + '–' + m.e : (p.d ? dayDate(p.d) : ''), title: p.m >= 0 ? p.l : t('other'), sort: m ? m.s : '99', ids: [] };
+        groups.push(key[k]);
+      }
+      key[k].ids.push(p);
+    });
+    var dayIx = {}; (HOME.days || []).forEach(function (d, i) { dayIx[d.key] = i; });
+    groups.sort(function (a, b) { return (dayIx[a.d] === undefined ? 9 : dayIx[a.d]) - (dayIx[b.d] === undefined ? 9 : dayIx[b.d]) || (a.sort < b.sort ? -1 : a.sort > b.sort ? 1 : 0); });
+    LIST = []; groups.forEach(function (g) { LIST = LIST.concat(g.ids); });
+    $('secs').innerHTML = groups.map(function (g) {
+      return '<section class="sec"><div class="when">' + esc(g.when) + '</div><h3>' + esc(g.title) + '<span class="n">' + g.ids.length + '</span></h3><div class="grid">' + g.ids.map(function (p) { return tile(p); }).join('') + '</div></section>';
+    }).join('') || '<p class="count">—</p>';
+    watch($('secs'));
+  }
+  $('days').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; DAY = b.getAttribute('data-d'); renderAll(); });
+  $('modes').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; MODE = b.getAttribute('data-m'); renderAll(); });
+  function resultGrid(el, groups) {
+    LIST = []; groups.forEach(function (g) { LIST = LIST.concat(g.items); });
+    el.innerHTML = groups.filter(function (g) { return g.items.length; }).map(function (g) {
+      return '<section class="sec"><h3>' + esc(g.title) + '<span class="n">' + g.items.length + '</span></h3><div class="grid">' + g.items.map(function (p) { return tile(p, p.l ? p.t : ''); }).join('') + '</div></section>';
+    }).join('');
+    thumbsFor(LIST.map(function (p) { return p.i; })).then(function () { watch(el); });
+  }
+
+  /* ---- face ---- */
+  var HUMAN = null;
+  function human() {
+    if (HUMAN) return HUMAN;
+    HUMAN = import(LIB.human).then(function (m) {
+      var h = new m.Human({ modelBasePath: LIB.models, backend: 'webgl', debug: false, cacheSensitivity: 0,
+        face: { enabled: true, detector: { rotation: true, maxDetected: 5, minConfidence: 0.4, return: false }, mesh: { enabled: true }, iris: { enabled: false }, description: { enabled: true }, emotion: { enabled: false }, antispoof: { enabled: false }, liveness: { enabled: false } },
+        body: { enabled: false }, hand: { enabled: false }, object: { enabled: false }, gesture: { enabled: false }, segmentation: { enabled: false } });
+      return h.load().then(function () { return h; });
+    });
+    HUMAN.catch(function () { HUMAN = null; });
+    return HUMAN;
+  }
+  function q8(e) {
+    var m = 0, i; for (i = 0; i < e.length; i++) m = Math.max(m, Math.abs(e[i]));
+    var a = new Int8Array(e.length); for (i = 0; i < e.length; i++) a[i] = Math.round(e[i] / (m || 1) * 127);
+    var b = new Uint8Array(a.buffer), s = ''; for (i = 0; i < b.length; i++) s += String.fromCharCode(b[i]);
+    return btoa(s);
+  }
+  function fileImage(f) {
+    return new Promise(function (ok, no) {
+      var u = URL.createObjectURL(f), im = new Image();
+      im.onload = function () {
+        // the picture is drawn smaller into a canvas on this device; the file is let go at once
+        var s = Math.min(1, 1280 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas');
+        c.width = Math.round(im.naturalWidth * s); c.height = Math.round(im.naturalHeight * s);
+        c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u); ok(c);
+      };
+      im.onerror = function () { URL.revokeObjectURL(u); no(new Error('img')); };
+      im.src = u;
+    });
+  }
+  function faceFile(f) {
+    $('faceErr').textContent = ''; $('faceRes').innerHTML = '';
+    $('fSelfie').value = ''; $('fPhoto').value = '';   // the same picture can be picked again
+    if (!$('consent').checked) { $('faceErr').textContent = t('needConsent'); return; }
+    if (!f) return;
+    $('selfieBox').hidden = false; $('faceStatus').innerHTML = '<span class="spin"></span>' + esc(t(HUMAN ? 'measuring' : 'loadingModel'));
+    var cvs;
+    Promise.all([fileImage(f), human()]).then(function (x) {
+      cvs = x[0]; $('faceStatus').innerHTML = '<span class="spin"></span>' + esc(t('measuring'));
+      return x[1].detect(cvs);
+    }).then(function (res) {
+      var faces = (res.face || []).filter(function (fc) { return fc.embedding && fc.embedding.length; }).sort(function (a, b) { return b.box[2] * b.box[3] - a.box[2] * a.box[3]; });
+      if (!faces.length) throw new Error(t('noFace'));
+      var fc = faces[0], b = fc.box, g = $('selfieCv').getContext('2d'), m = b[2] * 0.25;
+      g.clearRect(0, 0, 176, 176); g.drawImage(cvs, b[0] - m, b[1] - m, b[2] + 2 * m, b[3] + 2 * m, 0, 0, 176, 176);
+      var e = q8(fc.embedding);
+      cvs.width = cvs.height = 1; cvs = null;   // the picture is dropped; only the 1,024 numbers go on
+      $('faceStatus').innerHTML = '<span class="spin"></span>' + esc(t('comparing'));
+      return call({ op: 'photoFace', token: PASS, e: e });
+    }).then(function (r) {
+      if (passGone(r)) return;
+      if (!r || !r.ok) throw new Error((r && r.error) || 'Please try again.');
+      $('faceStatus').textContent = t('stayed');
+      var good = [], maybe = [];
+      r.hits.forEach(function (h) { var p = byId[h.i]; if (p) (h.g ? good : maybe).push(p); });
+      if (!good.length && !maybe.length) { $('faceRes').innerHTML = '<p class="note">' + esc(t('none')) + '</p>'; return; }
+      resultGrid($('faceRes'), [{ title: t('likely'), items: good }, { title: t('maybe'), items: maybe }]);
+    }).catch(function (err) { $('faceStatus').textContent = ''; $('faceErr').textContent = err && err.message && !/img/.test(err.message) ? err.message : t('noFace'); })
+      .then(function () { $('fSelfie').value = ''; $('fPhoto').value = ''; });
+  }
+  $('fSelfie').addEventListener('change', function () { faceFile(this.files[0]); });
+  $('fPhoto').addEventListener('change', function () { faceFile(this.files[0]); });
+  ['pickSelfie', 'pickPhoto'].forEach(function (id) { $(id).addEventListener('click', function (e) { if (!$('consent').checked) { e.preventDefault(); $('faceErr').textContent = t('needConsent'); } }); });
+  $('consent').addEventListener('change', function () { $('faceErr').textContent = ''; if (this.checked) human(); });
+
+  /* ---- name ---- */
+  var qT, PEOPLE = [];
+  $('q').addEventListener('input', function () {
+    clearTimeout(qT); var v = this.value.trim();
+    qT = setTimeout(function () {
+      if (v.length < 3) { $('people').innerHTML = ''; $('nameRes').innerHTML = ''; return; }
+      call({ op: 'photoName', token: PASS, q: v }).then(function (r) {
+        if (passGone(r)) return;
+        PEOPLE = (r && r.people) || [];
+        $('people').innerHTML = PEOPLE.length ? PEOPLE.map(function (p, i) { return '<button data-k="' + i + '">' + esc(p.n) + ' · ' + p.ids.length + '</button>'; }).join('') : '<span class="small">' + esc(t('noPeople')) + '</span>';
+        $('nameRes').innerHTML = '';
+        if (PEOPLE.length === 1) pickPerson(0);
+      });
+    }, 350);
+  });
+  function pickPerson(k) {
+    document.querySelectorAll('#people button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-k') === String(k)); });
+    var p = PEOPLE[k]; resultGrid($('nameRes'), [{ title: p.n, items: p.ids.map(function (id) { return byId[id]; }).filter(Boolean) }]);
+  }
+  $('people').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) pickPerson(Number(b.getAttribute('data-k'))); });
+
+  /* ---- viewer ---- */
+  var CUR = -1, FULL = {};
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('.ph[data-i]'); if (!b) return;
+    var id = b.getAttribute('data-i'); CUR = LIST.findIndex(function (p) { return p.i === id; }); openViewer();
+  });
+  function openViewer() {
+    var p = LIST[CUR]; if (!p) return;
+    $('viewer').hidden = false; document.body.style.overflow = 'hidden';
+    $('vCap').textContent = [p.d ? dayDate(p.d) : '', p.t, p.l].filter(Boolean).join(' · ');
+    $('vImg').src = THUMB[p.i] || ''; $('vMsg').textContent = '';
+    $('vPrev').hidden = CUR <= 0; $('vNext').hidden = CUR >= LIST.length - 1;
+    dlLabel();
+    var ready = FULL[p.i] && FULL[p.i].done;
+    $('viewer').classList.toggle('busy', !ready);
+    getFull(p.i).then(function (u) {
+      if (LIST[CUR] !== p) return;
+      $('viewer').classList.remove('busy');
+      if (u) $('vImg').src = u;
+      // the photos either side are fetched now, so the next tap (and its download) is instant
+      var n = LIST[CUR + 1], b = LIST[CUR - 1];
+      (n ? getFull(n.i, true) : Promise.resolve()).then(function () { if (b) getFull(b.i, true); });
+    });
+  }
+  /** Each full picture is fetched once and kept (the last 40); viewing and downloading share it. */
+  var FULL_ORDER = [];
+  function getFull(id, pre) {
+    if (FULL[id]) return FULL[id];
+    var pr = call({ op: 'photoView', token: PASS, id: id, pre: !!pre }).then(function (r) {
+      if (passGone(r)) { closeViewer(); return ''; }
+      if (!r || !r.ok) { delete FULL[id]; if (LIST[CUR] && LIST[CUR].i === id) $('vMsg').textContent = (r && r.error) || ''; return ''; }
+      var bin = atob(r.b64), a = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i);
+      pr.url = URL.createObjectURL(new Blob([a], { type: 'image/jpeg' })); pr.done = true;
+      return pr.url;
+    }, function () { delete FULL[id]; return ''; });
+    FULL[id] = pr; FULL_ORDER.push(id);
+    while (FULL_ORDER.length > 40) { var old = FULL_ORDER.shift(), o = FULL[old]; if (o && o.url && !(LIST[CUR] && LIST[CUR].i === old)) URL.revokeObjectURL(o.url); delete FULL[old]; }
+    return pr;
+  }
+  function closeViewer() { $('viewer').hidden = true; document.body.style.overflow = ''; }
+  $('vClose').addEventListener('click', closeViewer);
+  $('vPrev').addEventListener('click', function () { if (CUR > 0) { CUR--; openViewer(); } });
+  $('vNext').addEventListener('click', function () { if (CUR < LIST.length - 1) { CUR++; openViewer(); } });
+  document.addEventListener('keydown', function (e) {
+    if ($('viewer').hidden || !$('report').hidden) return;
+    if (e.key === 'Escape') closeViewer(); else if (e.key === 'ArrowLeft') $('vPrev').click(); else if (e.key === 'ArrowRight') $('vNext').click();
+  });
+  function saveBlobUrl(u, name) { var a = document.createElement('a'); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); }
+  function mb(n) { return n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB'; }
+  /** The original file, full quality, in pieces (the 2048-px copy is only for looking). */
+  var DL_BUSY = false;
+  function downloadOriginal(p) {
+    var b = $('vDl'), parts = [], name = 'ISC2026-' + p.i + '.jpg', mime = 'image/jpeg';
+    DL_BUSY = true; b.disabled = true;
+    var got = 0, total = 1;
+    var one = function (k) {
+      return call({ op: 'photoOriginal', token: PASS, id: p.i, part: k }).then(function (r) {
+        if (passGone(r)) throw new Error('');
+        if (!r || !r.ok) throw new Error((r && r.error) || 'Please try again.');
+        name = r.name || name; mime = r.mime || mime; total = r.parts;
+        var bin = atob(r.b64), a = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i);
+        parts[k] = a; got++;
+        b.textContent = t('download') + ' ' + Math.round(got / total * 100) + '%';
+        return r.parts;
+      });
+    };
+    // the first piece says how many there are; the rest come together
+    var all = function () { return one(0).then(function (n) { var rest = []; for (var k = 1; k < n; k++) rest.push(one(k)); return Promise.all(rest); }); };
+    b.textContent = t('download') + ' 0%';
+    all().then(function () { var u = URL.createObjectURL(new Blob(parts, { type: mime })); saveBlobUrl(u, name); setTimeout(function () { URL.revokeObjectURL(u); }, 60000); })
+      .catch(function (e) { if (e && e.message) toast(e.message); })
+      .then(function () { DL_BUSY = false; b.disabled = false; dlLabel(); });
+  }
+  function dlLabel() { var p = LIST[CUR]; if (!DL_BUSY) $('vDl').textContent = t('download') + (p && p.o > 1 ? ' · ' + mb(p.o) : ''); }
+  $('vDl').addEventListener('click', function () {
+    var p = LIST[CUR], b = this; if (!p || DL_BUSY) return;
+    if (p.o) return downloadOriginal(p);
+    // no original kept for this photo: the 2048-px copy, which is already here
+    if (FULL[p.i] && FULL[p.i].done) saveBlobUrl(FULL[p.i].url, 'ISC2026-' + p.i + '.jpg');
+    else { b.disabled = true; getFull(p.i).then(function (u) { if (u) saveBlobUrl(u, 'ISC2026-' + p.i + '.jpg'); }).then(function () { b.disabled = false; }); }
+    call({ op: 'photoView', token: PASS, id: p.i, dl: 1, head: 1 }).catch(function () {});   // only counts the download
+  });
+  /* a press on a thumbnail starts the fetch before the click lands */
+  document.addEventListener('pointerdown', function (e) { var b = e.target.closest && e.target.closest('.ph[data-i]'); if (b && PASS) getFull(b.getAttribute('data-i')); }, { passive: true });
+  $('vRep').addEventListener('click', function () { $('repWhy').value = ''; $('report').hidden = false; });
+  $('repCancel').addEventListener('click', function () { $('report').hidden = true; });
+  $('repSend').addEventListener('click', function () {
+    var p = LIST[CUR]; if (!p) return; var b = this; b.disabled = true;
+    call({ op: 'photoReport', token: PASS, id: p.i, why: $('repWhy').value }).then(function (r) {
+      b.disabled = false; $('report').hidden = true; toast(r && r.ok ? t('sent') : (r && r.error) || 'Please try again.');
+    }).catch(function () { b.disabled = false; });
+  });
+  function openOther() {
+    var b = this; b.disabled = true;
+    call({ op: 'photoShare', token: PASS, base: location.origin + location.pathname }).then(function (r) {
+      b.disabled = false;
+      if (passGone(r)) return;
+      if (!r || !r.ok) { toast((r && r.error) || 'Please try again.'); return; }
+      $('xQr').src = r.qr || ''; $('xQr').hidden = !r.qr; $('xLink').value = r.link;
+      $('xNote').textContent = r.staff ? t('staffNote', { u: r.used, n: r.max }) + (r.until ? ' ' + t('staffUntil', { d: r.until }) : '') : t('xferNote', { m: r.minutes, u: r.used, n: r.max });
+      $('xfer').hidden = false;
+    }).catch(function () { b.disabled = false; toast('Please try again.'); });
+  }
+  $('other').addEventListener('click', openOther); $('other2').addEventListener('click', openOther);
+  $('xClose').addEventListener('click', function () { $('xfer').hidden = true; });
+  $('xCopy').addEventListener('click', function () {
+    var v = $('xLink').value, done = function () { toast(t('copied')); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(v).then(done, function () { $('xLink').select(); document.execCommand('copy'); done(); });
+    else { $('xLink').select(); document.execCommand('copy'); done(); }
+  });
+  $('forget').addEventListener('click', function () { if (!confirm(t('forgetQ'))) return; store(KEY, null); store(DEVK, null); PASS = null; HOME = null; THUMB = {}; PACKS = {}; show('gate'); });
+
+  applyLang();
+  start();
+})();
+</script>
+</body>
+</html>
