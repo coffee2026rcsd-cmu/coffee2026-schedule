@@ -71,6 +71,11 @@
   .people button{border:0;background:var(--surface);padding:8px 16px;border-radius:999px;cursor:pointer;font-size:14.5px}
   .people button[aria-pressed=true]{background:var(--accent);color:#fff}
   .note{font-size:13px;color:var(--ink-3);margin-top:14px;max-width:620px}
+  .pvbar{background:#fbeedd;color:#7a4a12;border-radius:12px;padding:10px 14px;font-size:13.5px;margin:0 0 14px;max-width:760px}
+  .facts{margin:0 0 6px;padding:0 0 0 18px;color:var(--ink-2);font-size:14px}
+  .facts li{margin:2px 0}
+  .outbox{margin-top:10px;padding:14px 0 0;border-top:1px solid var(--line)}
+  .outbox p{font-size:14px}
   .foot{margin-top:70px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;color:var(--ink-3);max-width:760px}
   .foot h4{font-size:13px;color:var(--ink-2);margin:0 0 6px;font-weight:700}
   .foot p{margin:0 0 10px}
@@ -120,6 +125,13 @@
     <p data-t="closedP">The photographers are still sorting the pictures. Please come back in a few days.</p>
   </div>
 
+  <div id="codeGate" class="gate" hidden>
+    <h2 data-t="codeH">Find your photos</h2>
+    <p data-t="codeP">Type the album code — it is in the symposium email and the programme.</p>
+    <div class="row" style="margin-top:18px"><input class="q" id="codeIn" autocomplete="off" autocapitalize="off" spellcheck="false" style="max-width:260px" data-ph="codePh" placeholder="Album code"><button class="btn acc" id="codeGo" data-t="codeBtn">Open the album</button></div>
+    <div class="err" id="codeErr"></div>
+  </div>
+
   <div id="gate" class="gate" hidden>
     <h2 data-t="gateH">Share your thoughts, then find your photos</h2>
     <p data-t="gateP">The album opens after the short symposium evaluation. It asks no name or email.</p>
@@ -140,6 +152,7 @@
   </div>
 
   <div id="album" hidden>
+    <div class="pvbar" id="pvBar" hidden></div>
     <p class="lead"><span id="albumLead"></span> <button class="lnk" id="other" data-t="otherDev">Open on another device</button></p>
     <div class="modes" id="modes">
       <button data-m="browse" data-t="mBrowse">By session</button>
@@ -156,7 +169,11 @@
       <div class="panel">
         <h2 data-t="faceH">Find photos of yourself</h2>
         <p data-t="faceP1">Take a selfie or choose a clear photo of your face. Your browser measures the face on this device; the picture itself is never uploaded. Only a set of numbers describing the face is sent once to compare with the album, and it is not kept.</p>
-        <p class="small" id="faceUntil"></p>
+        <ul class="facts">
+          <li data-t="fact1">Your picture never leaves this device.</li>
+          <li data-t="fact2">The numbers are compared once and thrown away — no copy, no name, no record of the search.</li>
+          <li id="faceUntil"></li>
+        </ul>
         <label class="consent"><input type="checkbox" id="consent"><span data-t="consent">I agree that my face is compared with the faces in this album, for this search only.</span></label>
         <div class="row">
           <label class="btn acc" id="pickSelfie" aria-disabled="true"><span data-t="takeSelfie">Take a selfie</span><input type="file" accept="image/*" capture="user" id="fSelfie" hidden></label>
@@ -164,6 +181,11 @@
         </div>
         <div class="selfie" id="selfieBox" hidden><canvas id="selfieCv" width="176" height="176"></canvas><div id="faceStatus" class="small"></div></div>
         <div class="err" id="faceErr"></div>
+        <p class="small" style="margin-top:18px"><button class="lnk" id="faceOutBtn" data-t="outBtn">Don’t let others find me by face…</button></p>
+        <div id="faceOutBox" class="outbox" hidden>
+          <p data-t="outP">Choose a selfie or a clear photo of yourself (and tick the agreement above). Your face is then deleted from the face search for every photo already in the album — others can no longer find you this way. The photos stay; to take a photo down, open it and choose “Ask to remove”. Photos added later are not covered: do this again then.</p>
+          <div class="row"><label class="btn small"><span data-t="outPick">Choose my photo</span><input type="file" accept="image/*" id="fOut" hidden></label><button class="btn ghost small" id="faceOutNo" data-t="cancel">Cancel</button></div>
+        </div>
       </div>
       <div id="faceRes"></div>
     </div>
@@ -179,10 +201,12 @@
     </div>
 
     <div class="foot">
-      <h4 data-t="privH">Your privacy</h4>
-      <p data-t="priv1">The photos are kept in a private folder of the organizers and shown only on this page, to devices that completed the evaluation. Please do not repost photos of other people without asking them.</p>
+      <h4 data-t="privH">How we handle personal data</h4>
+      <p data-t="priv1">The photos are kept in a private folder of the organizers and shown only on this page; search engines are kept out. Please do not repost photos of other people without asking them.</p>
       <p id="priv2"></p>
-      <p data-t="priv3">See a photo of yourself you would rather not have here? Open it and choose “Ask to remove” — the organizers will take it down.</p>
+      <p data-t="priv4">We ask no name or email and keep no record of what you look at or search for — only anonymous totals (how many photos were viewed or downloaded). This device keeps a random number so that it is not asked again; “Forget this device” erases it.</p>
+      <p data-t="priv3">See a photo of yourself you would rather not have here? Open it and choose “Ask to remove” — the organizers will take it down. In “Find my face” you can also stop others from finding you by face.</p>
+      <p id="nudge" hidden><a class="lnk" id="nudgeA" href="#" rel="noopener" data-t="nudge">Not filled in the evaluation yet? It takes 5 minutes — thank you!</a></p>
       <p><button class="lnk" id="other2" data-t="otherDev">Open on another device</button> &nbsp;·&nbsp; <button class="lnk" id="forget" data-t="forget">Forget this device</button></p>
     </div>
   </div>
@@ -206,6 +230,14 @@
     <div class="row" style="justify-content:center"><input id="xLink" readonly class="q" style="max-width:100%;font-size:13px;padding:10px 14px"></div>
     <p class="small" id="xNote" style="margin:12px 0 16px"></p>
     <div class="row" style="justify-content:center"><button class="btn small" id="xCopy" data-t="copy">Copy link</button><button class="btn ghost small" id="xClose" data-t="close">Close</button></div>
+  </div>
+</div>
+<div class="report" id="evalAsk" hidden>
+  <div class="box">
+    <h3 data-t="askH">Enjoy your photo</h3>
+    <p class="small" data-t="askP">Would you help us with the next symposium? The evaluation takes about 5 minutes and asks no name or email.</p>
+    <div class="row" style="margin-top:14px"><a class="btn acc small" id="askGo" href="#" target="_blank" rel="noopener" data-t="askGo">Fill in the evaluation</a><button class="btn ghost small" id="askDone" data-t="askDone">I already did (online or on paper)</button></div>
+    <p style="margin:12px 0 0"><button class="lnk" id="askLater" data-t="askLater">Not now</button></p>
   </div>
 </div>
 <div class="report" id="report" hidden>
@@ -234,16 +266,24 @@
       faceH: 'ค้นหาภาพที่มีคุณ', faceP1: 'ถ่ายเซลฟี่หรือเลือกภาพที่เห็นหน้าชัด เบราว์เซอร์จะวัดลักษณะใบหน้าบนเครื่องนี้ ตัวภาพไม่ถูกอัปโหลด มีเพียงชุดตัวเลขที่บอกลักษณะใบหน้าส่งไปเทียบกับอัลบั้มครั้งเดียวและไม่ถูกเก็บไว้',
       consent: 'ฉันยินยอมให้นำใบหน้าของฉันไปเทียบกับใบหน้าในอัลบั้มนี้ เฉพาะการค้นหาครั้งนี้', takeSelfie: 'ถ่ายเซลฟี่', choosePhoto: 'เลือกภาพ',
       nameH: 'ค้นหาจากป้ายชื่อ', nameP: 'ค้นหาภาพที่อ่านป้ายชื่อแบบพิมพ์ได้ ป้ายที่เล็กหรือเอียงมักอ่านไม่ได้ จึงควรดูตามช่วงงานด้วย', namePh: 'พิมพ์ชื่อ',
-      privH: 'ความเป็นส่วนตัวของคุณ', priv1: 'ภาพเก็บอยู่ในโฟลเดอร์ส่วนตัวของผู้จัดงาน และแสดงเฉพาะในหน้านี้กับเครื่องที่ทำแบบประเมินแล้ว โปรดอย่านำภาพของผู้อื่นไปเผยแพร่ต่อโดยไม่ขออนุญาต',
-      priv3: 'หากพบภาพของตัวเองที่ไม่ต้องการให้อยู่ในอัลบั้ม เปิดภาพแล้วเลือก “ขอให้นำออก” ผู้จัดงานจะนำภาพออก', forget: 'ลืมเครื่องนี้',
+      privH: 'เราจัดการข้อมูลส่วนบุคคลอย่างไร', priv1: 'ภาพเก็บอยู่ในโฟลเดอร์ส่วนตัวของผู้จัดงาน และแสดงเฉพาะในหน้านี้ ไม่ให้เครื่องมือค้นหา (search engine) เก็บ โปรดอย่านำภาพของผู้อื่นไปเผยแพร่ต่อโดยไม่ขออนุญาต',
+      priv3: 'หากพบภาพของตัวเองที่ไม่ต้องการให้อยู่ในอัลบั้ม เปิดภาพแล้วเลือก “ขอให้นำออก” ผู้จัดงานจะนำภาพออก และใน “ค้นหาจากใบหน้า” คุณยังเลือกไม่ให้ผู้อื่นค้นหาคุณจากใบหน้าได้', forget: 'ลืมเครื่องนี้',
       download: 'ดาวน์โหลด', report: 'ขอให้นำออก', repH: 'ขอให้นำภาพนี้ออก', repP: 'ผู้จัดงานจะซ่อนภาพนี้จากอัลบั้ม จะบอกเหตุผลด้วยก็ได้ (ไม่บังคับ) โปรดอย่าใส่ชื่อหรืออีเมล', send: 'ส่ง', cancel: 'ยกเลิก',
       allDays: 'ทั้งหมด', other: 'ช่วงอื่น ๆ', photos: 'ภาพ', likely: 'น่าจะเป็นคุณ', maybe: 'อาจเป็นคุณ', none: 'ไม่พบภาพที่ตรงกับใบหน้านี้ ลองใช้ภาพที่หน้าตรงและสว่างกว่านี้ หรือดูตามช่วงงาน',
       noFace: 'ไม่พบใบหน้าในภาพนี้ ลองภาพที่หน้าตรงและเห็นชัด', measuring: 'กำลังวัดใบหน้าบนเครื่องนี้…', loadingModel: 'กำลังโหลดตัววัดใบหน้า (ครั้งแรกประมาณ 10 MB)…', comparing: 'กำลังเทียบกับอัลบั้ม…',
       stayed: 'ภาพของคุณอยู่บนเครื่องนี้เท่านั้น', needConsent: 'โปรดทำเครื่องหมายยินยอมก่อน', noPeople: 'ไม่พบชื่อนี้บนป้ายชื่อในภาพ', sent: 'ส่งคำขอแล้ว ขอบคุณ',
       otherDev: 'เปิดบนอุปกรณ์อื่น', xferH: 'กำลังเปิดอัลบั้มบนเครื่องนี้', xferBoxH: 'เปิดอัลบั้มบนอุปกรณ์อื่น', xferBoxP: 'สแกนด้วยกล้องของอีกเครื่อง หรือส่งลิงก์นี้ไปที่เครื่องนั้น',
+      fact1: 'ภาพของคุณไม่ออกจากเครื่องนี้', fact2: 'ตัวเลขถูกเทียบครั้งเดียวแล้วทิ้ง — ไม่เก็บสำเนา ไม่มีชื่อ ไม่บันทึกว่าใครค้นหา',
+      faceUntilFact: 'ใบหน้าในอัลบั้มเก็บเป็นตัวเลขในไฟล์ส่วนตัวเท่านั้น วัดบนคอมพิวเตอร์ของผู้จัด (ไม่ใช้บริการคลาวด์) และลบทั้งหมดในวันที่ {d}',
+      outBtn: 'ไม่ให้ผู้อื่นค้นหาฉันจากใบหน้า…', outP: 'เลือกเซลฟี่หรือภาพที่เห็นหน้าชัด (และติ๊กยินยอมด้านบน) ใบหน้าของคุณจะถูกลบออกจากระบบค้นหาด้วยใบหน้าในทุกภาพที่อยู่ในอัลบั้มตอนนี้ — ผู้อื่นจะค้นหาคุณด้วยวิธีนี้ไม่ได้อีก ภาพยังอยู่ ถ้าต้องการนำภาพออก ให้เปิดภาพแล้วเลือก “ขอให้นำออก” ภาพที่เพิ่มภายหลังไม่รวม ให้ทำซ้ำอีกครั้ง',
+      outPick: 'เลือกภาพของฉัน', outRunning: 'กำลังลบใบหน้าของคุณออกจากระบบค้นหา…', outDone: 'เรียบร้อย: ลบใบหน้าของคุณออกจากการค้นหาแล้วใน {p} ภาพ ผู้อื่นจะค้นหาคุณด้วยใบหน้าไม่ได้อีก', outNone: 'ไม่พบภาพในอัลบั้มที่ตรงกับใบหน้านี้มากพอ — ไม่ได้ลบอะไร ลองภาพที่หน้าตรงและชัดกว่านี้',
+      priv4: 'เราไม่ถามชื่อหรืออีเมล และไม่บันทึกว่าคุณดูหรือค้นหาอะไร — เก็บแค่ยอดรวมแบบไม่ระบุตัวตน (จำนวนครั้งที่ดู/ดาวน์โหลด) เครื่องนี้เก็บตัวเลขสุ่มไว้เพื่อไม่ต้องถามซ้ำ “ลืมเครื่องนี้” จะลบทิ้ง',
+      askH: 'ขอให้มีความสุขกับภาพ', askP: 'ช่วยเราพัฒนางานครั้งหน้าได้ไหม? แบบประเมินใช้เวลาประมาณ 5 นาที ไม่ถามชื่อหรืออีเมล', askGo: 'ทำแบบประเมิน', askDone: 'ทำแล้ว (ออนไลน์หรือกระดาษ)', askLater: 'ไว้ก่อน',
+      codeH: 'ค้นหาภาพของคุณ', codeP: 'ใส่รหัสอัลบั้ม — อยู่ในอีเมลของงานและสูจิบัตร', codeBtn: 'เปิดอัลบั้ม', codePh: 'รหัสอัลบั้ม', wrongCode: 'รหัสไม่ถูกต้อง ลองตรวจแล้วใส่ใหม่',
+      openNote: 'ใครก็เปิดอัลบั้มได้ที่ที่อยู่นี้', codeNote: 'ที่อีกเครื่อง ให้ใส่รหัสอัลบั้ม', nudge: 'ยังไม่ได้ทำแบบประเมิน? ใช้เวลา 5 นาที — ขอบคุณมาก',
       staffNote: 'ลิงก์ทีมงาน: เปิดไปแล้ว {u} จาก {n} เครื่อง', staffUntil: 'ใช้ได้ถึง {d}', copy: 'คัดลอกลิงก์', close: 'ปิด', copied: 'คัดลอกลิงก์แล้ว', xferNote: 'ใช้ได้ {m} นาที · แบบประเมินนี้เปิดอัลบั้มไปแล้ว {u} จาก {n} เครื่อง',
-      forgetQ: 'ลืมเครื่องนี้? จะต้องเปิดอัลบั้มใหม่ด้วยลิงก์ท้ายแบบประเมิน', lead: '{n} ภาพจากสองวันของงาน', faceUntil: 'ข้อมูลใบหน้าของภาพในอัลบั้มจะถูกลบในวันที่ {d} หลังจากนั้นจะค้นหาจากใบหน้าไม่ได้',
-      priv2: 'การค้นหาจากใบหน้า: ใบหน้าในอัลบั้มถูกวัดเป็นตัวเลขโดยเครื่องของผู้จัดงาน (ไม่ใช้บริการคลาวด์) เก็บแยกในไฟล์ส่วนตัว และจะลบทั้งหมดในวันที่ {d}', faceOff: 'การค้นหาจากใบหน้าปิดอยู่' },
+      forgetQ: 'ลืมเครื่องนี้? ตัวเลขสุ่มที่เก็บไว้ในเครื่องนี้จะถูกลบ', lead: '{n} ภาพจากสองวันของงาน', faceUntil: 'ข้อมูลใบหน้าของภาพในอัลบั้มจะถูกลบในวันที่ {d} หลังจากนั้นจะค้นหาจากใบหน้าไม่ได้',
+      priv2: 'การค้นหาจากใบหน้า: ใบหน้าในอัลบั้มถูกวัดเป็นตัวเลขโดยเครื่องของผู้จัดงาน (ไม่ใช้บริการคลาวด์) เก็บแยกในไฟล์ส่วนตัว และจะลบทั้งหมดในวันที่ {d} · เซลฟี่ที่ใช้ค้นหาไม่ถูกอัปโหลดหรือเก็บไว้', faceOff: 'การค้นหาจากใบหน้าปิดอยู่' },
     zh: { title: '相册', loading: '正在打开相册…', closedH: '相册尚未开放', closedP: '摄影师正在整理照片，请过几天再来。',
       gateH: '完成评估，即可查找您的照片', gateP: '完成简短的研讨会评估后即可打开相册。评估不询问姓名或电子邮箱。',
       step1: '填写评估（约 5 分钟）。', step2: '提交后会自动回到本页。', step3: '本设备会记住您——无需登录，无需邮箱。', startEval: '开始评估',
@@ -252,32 +292,44 @@
       faceH: '查找有您的照片', faceP1: '请自拍或选择一张清晰的正脸照片。浏览器在本设备上测量人脸，照片本身不会上传；只有一组描述人脸的数字会发送一次用于比对，且不会保存。',
       consent: '我同意将我的脸与本相册中的人脸进行比对，仅用于本次查找。', takeSelfie: '自拍', choosePhoto: '选择照片',
       nameH: '按姓名牌查找', nameP: '查找能读出印刷姓名牌的照片。较小或倾斜的姓名牌常会漏读，请同时按场次浏览。', namePh: '输入姓名',
-      privH: '您的隐私', priv1: '照片保存在主办方的私人文件夹中，仅在本页向已完成评估的设备显示。未经同意请勿转发他人的照片。',
-      priv3: '如果看到不希望出现的本人照片，请打开照片并选择“请求移除”，主办方会将其撤下。', forget: '忘记本设备',
+      privH: '我们如何处理个人数据', priv1: '照片保存在主办方的私人文件夹中，仅在本页显示，不被搜索引擎收录。未经同意请勿转发他人的照片。',
+      priv3: '如果看到不希望出现的本人照片，请打开照片并选择“请求移除”，主办方会将其撤下。在“人脸查找”中，您还可以选择不让他人通过人脸找到您。', forget: '忘记本设备',
       download: '下载', report: '请求移除', repH: '请求移除这张照片', repP: '主办方会将其从相册中隐藏。可说明原因（选填）——请勿填写姓名或邮箱。', send: '发送', cancel: '取消',
       allDays: '全部', other: '其他时段', photos: '张照片', likely: '很可能是您', maybe: '可能是您', none: '没有找到与此人脸匹配的照片。请尝试更正面、更明亮的照片，或按场次浏览。',
       noFace: '照片中未找到人脸，请尝试清晰的正脸照片。', measuring: '正在本设备上测量人脸…', loadingModel: '正在加载人脸测量工具（首次约 10 MB）…', comparing: '正在与相册比对…',
       stayed: '您的照片仅保留在本设备上。', needConsent: '请先勾选同意。', noPeople: '照片中的姓名牌上没有找到这个名字。', sent: '已发送，谢谢。',
       otherDev: '在其他设备上打开', xferH: '正在本设备上打开相册', xferBoxH: '在其他设备上打开相册', xferBoxP: '用另一台设备的相机扫描，或把链接发送到该设备。',
+      fact1: '您的照片不会离开本设备。', fact2: '这些数字只比对一次即丢弃——不保存副本、不关联姓名、不记录查找。',
+      faceUntilFact: '相册中的人脸仅以数字形式保存在私人文件中，由主办方自己的电脑测量（不使用云服务），并将于 {d} 全部删除。',
+      outBtn: '不让他人通过人脸找到我…', outP: '选择一张自拍或清晰的正脸照片（并勾选上方的同意）。您的人脸将从相册现有所有照片的人脸查找中删除——他人无法再以此方式找到您。照片本身保留；如需撤下照片，请打开照片并选择“请求移除”。之后新增的照片不包括在内，届时请再操作一次。',
+      outPick: '选择我的照片', outRunning: '正在从人脸查找中删除您的人脸…', outDone: '完成：已在 {p} 张照片中将您的人脸从人脸查找中删除，他人无法再通过人脸找到您。', outNone: '相册中没有与此人脸足够接近的照片——未删除任何内容。请尝试更清晰的正脸照片。',
+      priv4: '我们不询问姓名或邮箱，也不记录您浏览或查找的内容——只保留匿名总数（照片被浏览或下载的次数）。本设备保存一个随机数，以免再次询问；“忘记本设备”会将其删除。',
+      askH: '祝您喜欢这张照片', askP: '能帮助我们改进下一届研讨会吗？评估约需 5 分钟，不询问姓名或邮箱。', askGo: '填写评估', askDone: '我已填写（线上或纸质）', askLater: '以后再说',
+      codeH: '查找您的照片', codeP: '请输入相册代码——见研讨会邮件和日程手册。', codeBtn: '打开相册', codePh: '相册代码', wrongCode: '代码不正确，请检查后重试。',
+      openNote: '任何人都可以通过此地址打开相册。', codeNote: '在另一台设备上输入相册代码。', nudge: '还没有填写评估？只需 5 分钟——谢谢！',
       staffNote: '工作人员链接：已在 {n} 台设备中的 {u} 台上打开。', staffUntil: '有效期至 {d}。', copy: '复制链接', close: '关闭', copied: '链接已复制', xferNote: '{m} 分钟内有效。此评估已在 {n} 台设备中的 {u} 台上打开相册。',
-      forgetQ: '忘记本设备？之后需要用表单结尾的链接重新打开相册。', lead: '两天活动的 {n} 张照片', faceUntil: '相册中的人脸数据将于 {d} 删除，此后无法再按人脸查找。',
-      priv2: '人脸查找：相册中的人脸由主办方的电脑测量为数字（不使用云服务），单独保存在私人文件中，并将于 {d} 全部删除。', faceOff: '人脸查找已关闭' }
+      forgetQ: '忘记本设备？保存在本设备上的随机数将被删除。', lead: '两天活动的 {n} 张照片', faceUntil: '相册中的人脸数据将于 {d} 删除，此后无法再按人脸查找。',
+      priv2: '人脸查找：相册中的人脸由主办方的电脑测量为数字（不使用云服务），单独保存在私人文件中，并将于 {d} 全部删除。用于查找的自拍不会上传或保存。', faceOff: '人脸查找已关闭' }
   };
   var EN = { allDays: 'All', other: 'Other moments', photos: 'photos', likely: 'Very likely you', maybe: 'Maybe you',
     none: 'No photos matched this face. Try a brighter photo looking at the camera, or browse by session.', noFace: 'No face was found in this picture. Please try a clear photo of your face.',
     measuring: 'Measuring the face on this device…', loadingModel: 'Loading the face tool (about 10 MB the first time)…', comparing: 'Comparing with the album…',
     stayed: 'Your picture stayed on this device.', needConsent: 'Please tick the agreement first.', noPeople: 'No name tag with this name was read in the photos.', sent: 'Sent — thank you.',
+    faceUntilFact: 'The faces in the album are kept only as numbers in a private file, made on the organizers’ own computer (no cloud service), and all deleted on {d}.',
+    outRunning: 'Removing your face from the face search…', outDone: 'Done: your face was removed from face search in {p} photo(s). Others can no longer find you there by face.', outNone: 'No photo in the album matched this face closely enough — nothing was removed. Try a clearer photo looking at the camera.',
+    wrongCode: 'That is not the album code. Please check it and try again.', openNote: 'Anyone can open the album at this address.', codeNote: 'On the other device, type the album code.',
     staffNote: 'Staff link: opened on {u} of {n} devices.', staffUntil: 'Works until {d}.',
     xferNote: 'Works for {m} minutes. This evaluation has opened the album on {u} of {n} devices.', copied: 'Link copied',
-    forgetQ: 'Forget this device? You will need the link from the end of the evaluation to open the album again.', lead: '{n} photos from the two days of the symposium.',
+    forgetQ: 'Forget this device? The random number kept on this device is erased.', lead: '{n} photos from the two days of the symposium.',
     faceUntil: 'The face data of the album will be deleted on {d}; face search ends then.',
-    priv2: 'Face search: the faces in the album were measured as numbers on the organizers’ own computer (no cloud service), are kept in a separate private file, and will all be deleted on {d}.', faceOff: 'Face search is off.' };
+    priv2: 'Face search: the faces in the album were measured as numbers on the organizers’ own computer (no cloud service), are kept in a separate private file, and will all be deleted on {d}. A selfie used to search is never uploaded or stored.', faceOff: 'Face search is off.' };
   var lang = 'en';
   try { lang = localStorage.getItem(LANGK) || ((navigator.language || '').slice(0, 2) === 'th' ? 'th' : (navigator.language || '').slice(0, 2) === 'zh' ? 'zh' : 'en'); } catch (e) {}
   function t(k, v) { var s = (T[lang] && T[lang][k]) || EN[k] || (document.querySelector('[data-t="' + k + '"]') || {}).__en || k; if (v) Object.keys(v).forEach(function (x) { s = s.split('{' + x + '}').join(v[x]); }); return s; }
   function $(id) { return document.getElementById(id); }
+  function niceDate(ymd) { var m = String(ymd || '').match(/^(\d{4})-(\d{2})-(\d{2})$/); if (!m) return ymd || ''; try { return new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).toLocaleDateString(lang === 'th' ? 'th-TH' : lang === 'zh' ? 'zh-CN' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }); } catch (e) { return ymd; } }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  function show(id) { ['loading', 'closed', 'gate', 'wait', 'album'].forEach(function (x) { $(x).hidden = x !== id; }); }
+  function show(id) { ['loading', 'closed', 'gate', 'codeGate', 'wait', 'album'].forEach(function (x) { $(x).hidden = x !== id; }); }
   var toastT; function toast(m) { var e = $('toast'); e.textContent = m; e.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(function () { e.classList.remove('on'); }, 2600); }
   function store(k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
   function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
@@ -323,7 +375,7 @@
       var k = e.getAttribute('data-t'), v = (T[lang] && T[lang][k]) || e.__en;
       if (e.tagName === 'LABEL' || e.children.length) { var sp = e.querySelector('span[data-t]'); if (!sp) e.firstChild.textContent = v; } else e.textContent = v;
     });
-    document.querySelectorAll('[data-ph]').forEach(function (e) { e.placeholder = t(e.getAttribute('data-ph')) === e.getAttribute('data-ph') ? 'Type a name' : t(e.getAttribute('data-ph')); });
+    document.querySelectorAll('[data-ph]').forEach(function (e) { if (e.__ph === undefined) e.__ph = e.placeholder; var k = e.getAttribute('data-ph'), v = (T[lang] && T[lang][k]) || ''; e.placeholder = v || e.__ph; });
     document.querySelectorAll('#langs button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-l') === lang); });
     if (HOME) renderAll();
   }
@@ -331,20 +383,51 @@
 
   /* ---- opening ---- */
   var INFO = null, HOME = null, PASS = load(KEY);
-  var sid = (new URLSearchParams(location.search).get('sid') || '').trim(), xfer = (new URLSearchParams(location.search).get('x') || '').trim(), grp = (new URLSearchParams(location.search).get('g') || '').trim();
+  var sid = (new URLSearchParams(location.search).get('sid') || '').trim(), xfer = (new URLSearchParams(location.search).get('x') || '').trim(), grp = (new URLSearchParams(location.search).get('g') || '').trim(), pv = (new URLSearchParams(location.search).get('pv') || '').trim();
   function info() {
     return call({ op: 'photoInfo' }).then(function (r) { INFO = r; if (r && r.formUrl) $('toForm').href = r.formUrl; return r; });
   }
   function start() {
     // a device that is already in goes straight to the album (one round trip, not two); the form link is fetched only if needed
+    if (pv) {   // an organizer's preview: in at once, even while the album is closed
+      show('loading');
+      return call({ op: 'photoPass', pv: pv, dev: device() }).then(function (r) {
+        try { history.replaceState(null, '', location.pathname); } catch (e) {}
+        pv = '';
+        if (r && r.ok && r.token) { PASS = r.token; store(KEY, PASS); openAlbum(); } else { show('closed'); $('closed').querySelector('p').textContent = (r && r.error) || ''; }
+      }, function () { show('closed'); });
+    }
     if (PASS && !sid && !xfer && !grp) return openAlbum();
     info().then(function (r) {
       if (!r || !r.on) { show('closed'); return; }
       if (sid || xfer || grp) return askPass(0);
       if (PASS) return openAlbum();
-      show('gate');
+      enter();
     }).catch(function () { show('closed'); $('closed').querySelector('p').textContent = 'The album could not be reached. Please check your connection and reload.'; });
   }
+  /** No pass on this device: in by itself (album open to anyone with the link), the album code, or the evaluation. */
+  function enter() {
+    var a = (INFO && INFO.access) || 'evaluation';
+    if (a === 'open') {
+      show('loading');
+      return call({ op: 'photoPass', open: 1, dev: device() }).then(function (r) {
+        if (r && r.ok && r.token) { PASS = r.token; store(KEY, PASS); openAlbum(); } else { show('gate'); $('gateErr').textContent = (r && r.error) || ''; }
+      }, function () { show('closed'); });
+    }
+    if (a === 'code') { show('codeGate'); setTimeout(function () { try { $('codeIn').focus(); } catch (e) {} }, 50); return; }
+    show('gate');
+  }
+  function tryCode() {
+    var v = $('codeIn').value.trim(), b = $('codeGo'); if (!v) return;
+    b.disabled = true; $('codeErr').textContent = '';
+    call({ op: 'photoPass', code: v, dev: device() }).then(function (r) {
+      b.disabled = false;
+      if (r && r.ok && r.token) { PASS = r.token; store(KEY, PASS); openAlbum(); return; }
+      $('codeErr').textContent = r && r.wrongCode ? t('wrongCode') : (r && r.error) || 'Please try again.';
+    }, function () { b.disabled = false; $('codeErr').textContent = 'Please try again.'; });
+  }
+  $('codeGo').addEventListener('click', tryCode);
+  $('codeIn').addEventListener('keydown', function (e) { if (e.key === 'Enter') tryCode(); });
   function askPass(n) {
     show('wait');
     $('waitH').textContent = t(xfer || grp ? 'xferH' : 'waitH'); $('waitErr').textContent = '';
@@ -367,7 +450,8 @@
   function passGone(r) {
     if (r && r.pass) {
       PASS = null; store(KEY, null); show('gate'); $('gateErr').textContent = /staff link/i.test(r.error || '') ? r.error : '';
-      if (!INFO) info().then(function (x) { if (!x || !x.on) show('closed'); });
+      // the way in may have changed (e.g. the album is now open to everyone, or has a new code)
+      info().then(function (x) { if (!x || !x.on) show('closed'); else if (!/staff link/i.test(r.error || '')) enter(); });
       return true;
     }
     return false;
@@ -379,6 +463,10 @@
       if (!r || !r.ok) { show('closed'); if (r && r.error) $('closed').querySelector('p').textContent = r.error; return; }
       HOME = r;
       r.photos.forEach(function (p, i) { p.ix = i; });
+      $('pvBar').hidden = !r.preview;
+      if (r.preview) $('pvBar').textContent = (r.open ? 'Preview (organizers) — the album is also open to visitors.' : 'Preview (organizers) — visitors cannot see the album yet; it is closed.') +
+        ' This link works for 12 hours on this device. What you do here is real: “Ask to remove” and “Don’t let others find me by face” change the album.';
+      if (r.formUrl && !load('isc26-eval-done')) { $('nudge').hidden = false; $('nudgeA').href = r.formUrl; }
       if (r.t0) { Object.keys(r.t0).forEach(function (id) { THUMB[id] = 'data:image/jpeg;base64,' + r.t0[id]; }); PACKS[r.k0] = Promise.resolve(); }   // the first screen's thumbnails came with the list
       show('album'); renderAll();
     }).catch(function () { show('closed'); });
@@ -431,8 +519,9 @@
     $('modes').hidden = !HOME.face && !HOME.tags;
     document.querySelectorAll('#modes button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-m') === MODE); });
     $('vBrowse').hidden = MODE !== 'browse'; $('vFace').hidden = MODE !== 'face'; $('vName').hidden = MODE !== 'name';
-    $('faceUntil').textContent = HOME.face ? t('faceUntil', { d: HOME.faceUntil }) : '';
-    $('priv2').textContent = HOME.face ? t('priv2', { d: HOME.faceUntil }) : t('faceOff');
+    var fd = niceDate(HOME.faceUntil);
+    $('faceUntil').textContent = HOME.face ? t('faceUntilFact', { d: fd }) : '';
+    $('priv2').textContent = HOME.face ? t('priv2', { d: fd }) : t('faceOff');
     var days = []; HOME.photos.forEach(function (p) { if (p.d && days.indexOf(p.d) === -1) days.push(p.d); });
     $('days').innerHTML = '<button data-d="">' + esc(t('allDays')) + '</button>' + (HOME.days || []).filter(function (d) { return days.indexOf(d.key) !== -1; })
       .map(function (d) { return '<button data-d="' + esc(d.key) + '">' + esc(dayDate(d.key)) + '</button>'; }).join('');
@@ -501,8 +590,11 @@
       im.src = u;
     });
   }
-  function faceFile(f) {
+  var FACE_OUT = false;
+  function faceFile(f, out) {
+    FACE_OUT = !!out;
     $('faceErr').textContent = ''; $('faceRes').innerHTML = '';
+    $('fOut').value = '';
     $('fSelfie').value = ''; $('fPhoto').value = '';   // the same picture can be picked again
     if (!$('consent').checked) { $('faceErr').textContent = t('needConsent'); return; }
     if (!f) return;
@@ -519,10 +611,12 @@
       var e = q8(fc.embedding);
       cvs.width = cvs.height = 1; cvs = null;   // the picture is dropped; only the 1,024 numbers go on
       $('faceStatus').innerHTML = '<span class="spin"></span>' + esc(t('comparing'));
-      return call({ op: 'photoFace', token: PASS, e: e });
+      if (FACE_OUT) $('faceStatus').innerHTML = '<span class="spin"></span>' + esc(t('outRunning'));
+      return call({ op: FACE_OUT ? 'photoFaceOut' : 'photoFace', token: PASS, e: e });
     }).then(function (r) {
       if (passGone(r)) return;
       if (!r || !r.ok) throw new Error((r && r.error) || 'Please try again.');
+      if (FACE_OUT) { $('faceStatus').textContent = t('stayed'); $('faceOutBox').hidden = true; $('faceRes').innerHTML = '<p class="note" style="color:var(--ink)">' + esc(r.removed ? t('outDone', { p: r.photos }) : t('outNone')) + '</p>'; return; }
       $('faceStatus').textContent = t('stayed');
       var good = [], maybe = [];
       r.hits.forEach(function (h) { var p = byId[h.i]; if (p) (h.g ? good : maybe).push(p); });
@@ -532,6 +626,10 @@
       .then(function () { $('fSelfie').value = ''; $('fPhoto').value = ''; });
   }
   $('fSelfie').addEventListener('change', function () { faceFile(this.files[0]); });
+  $('fOut').addEventListener('change', function () { faceFile(this.files[0], true); });
+  $('faceOutBtn').addEventListener('click', function () { $('faceOutBox').hidden = false; $('faceRes').innerHTML = ''; });
+  $('faceOutNo').addEventListener('click', function () { $('faceOutBox').hidden = true; });
+  $('fOut').parentNode.addEventListener('click', function (e) { if (!$('consent').checked) { e.preventDefault(); $('faceErr').textContent = t('needConsent'); } });
   $('fPhoto').addEventListener('change', function () { faceFile(this.files[0]); });
   ['pickSelfie', 'pickPhoto'].forEach(function (id) { $(id).addEventListener('click', function (e) { if (!$('consent').checked) { e.preventDefault(); $('faceErr').textContent = t('needConsent'); } }); });
   $('consent').addEventListener('change', function () { $('faceErr').textContent = ''; if (this.checked) human(); });
@@ -604,7 +702,17 @@
     if ($('viewer').hidden || !$('report').hidden) return;
     if (e.key === 'Escape') closeViewer(); else if (e.key === 'ArrowLeft') $('vPrev').click(); else if (e.key === 'ArrowRight') $('vNext').click();
   });
-  function saveBlobUrl(u, name) { var a = document.createElement('a'); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); }
+  function saveBlobUrl(u, name) { var a = document.createElement('a'); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); askEval(); }
+  /* After a download, a device that came in without the evaluation is invited to it: once a visit, never again after "already did". */
+  var ASKED = false;
+  function askEval() {
+    if (ASKED || !HOME || !HOME.formUrl || load('isc26-eval-done')) return;
+    ASKED = true;
+    setTimeout(function () { $('askGo').href = HOME.formUrl; $('evalAsk').hidden = false; }, 600);
+  }
+  $('askGo').addEventListener('click', function () { store('isc26-eval-done', '1'); $('evalAsk').hidden = true; });
+  $('askDone').addEventListener('click', function () { store('isc26-eval-done', '1'); $('evalAsk').hidden = true; });
+  $('askLater').addEventListener('click', function () { $('evalAsk').hidden = true; });
   function mb(n) { return n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB'; }
   /** The original file, full quality, in pieces (the 2048-px copy is only for looking). */
   var DL_BUSY = false;
@@ -656,7 +764,7 @@
       if (passGone(r)) return;
       if (!r || !r.ok) { toast((r && r.error) || 'Please try again.'); return; }
       $('xQr').src = r.qr || ''; $('xQr').hidden = !r.qr; $('xLink').value = r.link;
-      $('xNote').textContent = r.staff ? t('staffNote', { u: r.used, n: r.max }) + (r.until ? ' ' + t('staffUntil', { d: r.until }) : '') : t('xferNote', { m: r.minutes, u: r.used, n: r.max });
+      $('xNote').textContent = r.open ? t(r.code ? 'codeNote' : 'openNote') : r.staff ? t('staffNote', { u: r.used, n: r.max }) + (r.until ? ' ' + t('staffUntil', { d: r.until }) : '') : t('xferNote', { m: r.minutes, u: r.used, n: r.max });
       $('xfer').hidden = false;
     }).catch(function () { b.disabled = false; toast('Please try again.'); });
   }
