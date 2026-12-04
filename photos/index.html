@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow,noimageindex">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; connect-src https://script.google.com https://script.googleusercontent.com https://cdn.jsdelivr.net data: blob:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; worker-src 'self' blob:; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; connect-src https://script.google.com https://script.googleusercontent.com https://cdn.jsdelivr.net data: blob:; img-src 'self' data: blob: https://lh3.googleusercontent.com https://drive.google.com https://*.googleusercontent.com; frame-src https://drive.google.com https://drive.usercontent.google.com; style-src 'self' 'unsafe-inline'; worker-src 'self' blob:; form-action 'none'; base-uri 'none'">
 <meta name="theme-color" content="#f7f5f1">
 <link rel="icon" type="image/png" href="../brand/favicon.png">
 <title>Photo album · 3rd International Symposium on Coffee</title>
@@ -56,6 +56,14 @@
   .ph{position:relative;aspect-ratio:1/1;background:var(--soft);border:0;padding:0;margin:0;cursor:zoom-in;overflow:hidden;border-radius:4px}
   .ph img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .25s}
   .ph img.in{opacity:1}
+  .sel .ph:after{content:'';position:absolute;right:7px;top:7px;width:22px;height:22px;border-radius:50%;border:2px solid #fff;background:rgba(0,0,0,.25);box-shadow:0 0 0 1px rgba(0,0,0,.15)}
+  .sel .ph.on:after{background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E") center/16px no-repeat}
+  .sel .ph{cursor:pointer}.sel .ph.on img{opacity:.75}
+  .modes .selbtn{margin-left:auto;background:none;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px}
+  .sel .modes .selbtn{background:var(--accent);color:#fff;text-decoration:none}
+  .sec h3 .all{font-size:13px;margin-left:12px;font-weight:600}
+  .selbar{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:999px;padding:8px 8px 8px 20px;display:flex;align-items:center;gap:10px;z-index:15;font-size:14px;box-shadow:0 6px 24px rgba(0,0,0,.18);max-width:calc(100vw - 24px)}
+  .selbar .btn.ghost{background:rgba(255,255,255,.14);color:#fff}
   .ph .badge{position:absolute;left:6px;bottom:6px;background:rgba(255,255,255,.92);color:var(--accent);font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px}
   .panel{max-width:620px;margin:26px 0 0}
   .panel h2{font-size:21px;font-weight:600;margin:0 0 8px}
@@ -158,6 +166,7 @@
       <button data-m="browse" data-t="mBrowse">By session</button>
       <button data-m="face" data-t="mFace" id="mFace">Find my face</button>
       <button data-m="name" data-t="mName" id="mName">Name tag</button>
+      <button class="selbtn" id="selBtn" data-t="select">Select photos</button>
     </div>
 
     <div id="vBrowse">
@@ -248,6 +257,7 @@
     <div class="row"><button class="btn small" id="repSend" data-t="send">Send</button><button class="btn ghost small" id="repCancel" data-t="cancel">Cancel</button></div>
   </div>
 </div>
+<div class="selbar" id="selBar" hidden><span id="selN"></span><button class="btn acc small" id="selDl" data-t="selDl">Download</button><button class="btn ghost small" id="selCancel" data-t="cancel">Cancel</button></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -281,6 +291,7 @@
       askH: 'ขอให้มีความสุขกับภาพ', askP: 'ช่วยเราพัฒนางานครั้งหน้าได้ไหม? แบบประเมินใช้เวลาประมาณ 5 นาที ไม่ถามชื่อหรืออีเมล', askGo: 'ทำแบบประเมิน', askDone: 'ทำแล้ว (ออนไลน์หรือกระดาษ)', askLater: 'ไว้ก่อน',
       codeH: 'ค้นหาภาพของคุณ', codeP: 'ใส่รหัสอัลบั้ม — อยู่ในอีเมลของงานและสูจิบัตร', codeBtn: 'เปิดอัลบั้ม', codePh: 'รหัสอัลบั้ม', wrongCode: 'รหัสไม่ถูกต้อง ลองตรวจแล้วใส่ใหม่',
       openNote: 'ใครก็เปิดอัลบั้มได้ที่ที่อยู่นี้', codeNote: 'ที่อีกเครื่อง ให้ใส่รหัสอัลบั้ม', nudge: 'ยังไม่ได้ทำแบบประเมิน? ใช้เวลา 5 นาที — ขอบคุณมาก',
+      select: 'เลือกหลายภาพ', selDl: 'ดาวน์โหลด', selN: 'เลือก {n} ภาพ', selAll: 'เลือกทั้งหมด', selHint: 'แตะภาพเพื่อเลือก (สูงสุด 60 ภาพ)', selMax: 'เลือกได้ครั้งละไม่เกิน 60 ภาพ', selPrep: 'กำลังเตรียม {k} จาก {n}…', selSome: 'ดาวน์โหลดไม่ได้ {n} ภาพ — ลองอีกครั้ง',
       staffNote: 'ลิงก์ทีมงาน: เปิดไปแล้ว {u} จาก {n} เครื่อง', staffUntil: 'ใช้ได้ถึง {d}', copy: 'คัดลอกลิงก์', close: 'ปิด', copied: 'คัดลอกลิงก์แล้ว', xferNote: 'ใช้ได้ {m} นาที · แบบประเมินนี้เปิดอัลบั้มไปแล้ว {u} จาก {n} เครื่อง',
       forgetQ: 'ลืมเครื่องนี้? ตัวเลขสุ่มที่เก็บไว้ในเครื่องนี้จะถูกลบ', lead: '{n} ภาพจากสองวันของงาน', faceUntil: 'ข้อมูลใบหน้าของภาพในอัลบั้มจะถูกลบในวันที่ {d} หลังจากนั้นจะค้นหาจากใบหน้าไม่ได้',
       priv2: 'การค้นหาจากใบหน้า: ใบหน้าในอัลบั้มถูกวัดเป็นตัวเลขโดยเครื่องของผู้จัดงาน (ไม่ใช้บริการคลาวด์) เก็บแยกในไฟล์ส่วนตัว และจะลบทั้งหมดในวันที่ {d} · เซลฟี่ที่ใช้ค้นหาไม่ถูกอัปโหลดหรือเก็บไว้', faceOff: 'การค้นหาจากใบหน้าปิดอยู่' },
@@ -307,6 +318,7 @@
       askH: '祝您喜欢这张照片', askP: '能帮助我们改进下一届研讨会吗？评估约需 5 分钟，不询问姓名或邮箱。', askGo: '填写评估', askDone: '我已填写（线上或纸质）', askLater: '以后再说',
       codeH: '查找您的照片', codeP: '请输入相册代码——见研讨会邮件和日程手册。', codeBtn: '打开相册', codePh: '相册代码', wrongCode: '代码不正确，请检查后重试。',
       openNote: '任何人都可以通过此地址打开相册。', codeNote: '在另一台设备上输入相册代码。', nudge: '还没有填写评估？只需 5 分钟——谢谢！',
+      select: '选择多张', selDl: '下载', selN: '已选 {n} 张', selAll: '全选', selHint: '点按照片进行选择（最多 60 张）。', selMax: '每次最多 60 张。', selPrep: '正在准备第 {k}/{n} 张…', selSome: '{n} 张未能下载，请重试。',
       staffNote: '工作人员链接：已在 {n} 台设备中的 {u} 台上打开。', staffUntil: '有效期至 {d}。', copy: '复制链接', close: '关闭', copied: '链接已复制', xferNote: '{m} 分钟内有效。此评估已在 {n} 台设备中的 {u} 台上打开相册。',
       forgetQ: '忘记本设备？保存在本设备上的随机数将被删除。', lead: '两天活动的 {n} 张照片', faceUntil: '相册中的人脸数据将于 {d} 删除，此后无法再按人脸查找。',
       priv2: '人脸查找：相册中的人脸由主办方的电脑测量为数字（不使用云服务），单独保存在私人文件中，并将于 {d} 全部删除。用于查找的自拍不会上传或保存。', faceOff: '人脸查找已关闭' }
@@ -318,6 +330,7 @@
     faceUntilFact: 'The faces in the album are kept only as numbers in a private file, made on the organizers’ own computer (no cloud service), and all deleted on {d}.',
     outRunning: 'Removing your face from the face search…', outDone: 'Done: your face was removed from face search in {p} photo(s). Others can no longer find you there by face.', outNone: 'No photo in the album matched this face closely enough — nothing was removed. Try a clearer photo looking at the camera.',
     wrongCode: 'That is not the album code. Please check it and try again.', openNote: 'Anyone can open the album at this address.', codeNote: 'On the other device, type the album code.',
+    select: 'Select photos', selDl: 'Download', selN: '{n} selected', selAll: 'Select all', selHint: 'Tap photos to choose them (up to 60).', selMax: 'Up to 60 photos at a time.', selPrep: 'Preparing {k} of {n}…', selSome: '{n} could not be downloaded — please try again.',
     staffNote: 'Staff link: opened on {u} of {n} devices.', staffUntil: 'Works until {d}.',
     xferNote: 'Works for {m} minutes. This evaluation has opened the album on {u} of {n} devices.', copied: 'Link copied',
     forgetQ: 'Forget this device? The random number kept on this device is erased.', lead: '{n} photos from the two days of the symposium.',
@@ -472,10 +485,14 @@
     }).catch(function () { show('closed'); });
   }
 
+  /* ---- fast delivery: files straight from Google Drive (when the organizers have it on); the script is the fallback ---- */
+  function fastT(id) { return 'https://lh3.googleusercontent.com/d/' + id + '=w400'; }
+  function fastV(id) { return 'https://lh3.googleusercontent.com/d/' + id + '=w2048'; }
+  function fastO(id) { return 'https://drive.google.com/uc?export=download&id=' + encodeURIComponent(id); }
   /* ---- thumbnails, by pack ---- */
   var THUMB = {}, PACKS = {};
   function pack(k) {
-    if (PACKS[k]) return PACKS[k];
+    if (PACKS[k]) return PACKS[k].then(function () { paintThumbs(); });   // already here or on its way: paint what is missing
     PACKS[k] = call({ op: 'photoPack', token: PASS, n: k, key: HOME.packs[k] }).then(function (r) {
       if (passGone(r)) return;
       if (r && r.changed) { PACKS = {}; openAlbum(); return; }
@@ -486,7 +503,7 @@
     return PACKS[k];
   }
   function thumbsFor(ids) {
-    var need = ids.filter(function (id) { return !THUMB[id]; });
+    var need = ids.filter(function (id) { return !THUMB[id] && !(byId[id] && byId[id].tf); });
     if (!need.length) return Promise.resolve();
     return call({ op: 'photoThumbs', token: PASS, ids: need.slice(0, 60) }).then(function (r) {
       if (passGone(r)) return;
@@ -497,16 +514,35 @@
   var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (!e.isIntersecting) return; io.unobserve(e.target); var p = byId[e.target.getAttribute('data-i')]; if (p) { if (THUMB[p.i]) paintOne(e.target); else pack(p.k); } });
   }, { rootMargin: '600px 0px' }) : null;
+  // Google Drive may be out of reach (a blocking network or firewall: requests hang instead of failing).
+  // The first fast picture must arrive within 7 s, or every picture goes through the script for this visit.
+  var FAST = '', fastTimer = 0;
+  function fastOff() {
+    if (FAST === 'ok' || FAST === 'off') return; FAST = 'off';
+    (HOME && HOME.photos || []).forEach(function (p) { p.tf = p.vf = p.of = null; });
+    Object.keys(THUMB).forEach(function (k) { if (/^https:/.test(THUMB[k])) delete THUMB[k]; });
+    document.querySelectorAll('.ph[data-i] img').forEach(function (im) { if (/^https:/.test(im.getAttribute('src') || '') && !im.classList.contains('in')) { im.onload = im.onerror = null; im.removeAttribute('src'); } });
+    watch(document);
+  }
   function paintOne(btn) {
-    var id = btn.getAttribute('data-i'), img = btn.querySelector('img');
-    if (THUMB[id] && !img.src) { img.onload = function () { img.classList.add('in'); }; img.src = THUMB[id]; }
+    var id = btn.getAttribute('data-i'), img = btn.querySelector('img'), p = byId[id];
+    if (!THUMB[id] && p && p.tf && FAST !== 'off') THUMB[id] = fastT(p.tf);
+    if (THUMB[id] && !img.getAttribute('src')) {
+      if (/^https:/.test(THUMB[id]) && !FAST) { FAST = 'wait'; fastTimer = setTimeout(fastOff, 7000); }
+      img.onload = function () { img.classList.add('in'); if (/^https:/.test(img.src) && FAST !== 'ok') { FAST = 'ok'; clearTimeout(fastTimer); } };
+      img.onerror = function () {   // the fast address did not work: through the script instead
+        if (!p || !p.tf) return; p.tf = null; if (/^https:/.test(THUMB[id] || '')) delete THUMB[id]; img.removeAttribute('src');
+        if (THUMB[id]) paintOne(btn); else pack(p.k);   // the pack may already be here (another picture failed first)
+      };
+      img.src = THUMB[id];
+    }
   }
   function paintThumbs() { document.querySelectorAll('.ph[data-i]').forEach(paintOne); }
   var byId = {};
   function tile(p, badge) {
     return '<button class="ph" data-i="' + esc(p.i) + '" aria-label="' + esc((p.l || '') + ' ' + (p.t || '')) + '"><img alt="">' + (badge ? '<span class="badge">' + esc(badge) + '</span>' : '') + '</button>';
   }
-  function watch(root) { root.querySelectorAll('.ph[data-i]').forEach(function (b) { if (THUMB[b.getAttribute('data-i')]) paintOne(b); else if (io) io.observe(b); else pack(byId[b.getAttribute('data-i')].k); }); }
+  function watch(root) { root.querySelectorAll('.ph[data-i]').forEach(function (b) { var p = byId[b.getAttribute('data-i')]; if (THUMB[p.i] || (p && p.tf)) { b.querySelector('img').loading = 'lazy'; paintOne(b); } else if (io) io.observe(b); else pack(p.k); }); }
 
   /* ---- browse ---- */
   var MODE = 'browse', DAY = '', LIST = [];
@@ -516,7 +552,8 @@
     $('albumLead').textContent = t('lead', { n: HOME.photos.length });
     $('mFace').hidden = !HOME.face; $('mName').hidden = !HOME.tags;
     if ((MODE === 'face' && !HOME.face) || (MODE === 'name' && !HOME.tags)) MODE = 'browse';
-    $('modes').hidden = !HOME.face && !HOME.tags;
+    $('modes').hidden = false;   // "Select photos" is always there
+    document.querySelector('#modes [data-m=browse]').hidden = !HOME.face && !HOME.tags;
     document.querySelectorAll('#modes button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-m') === MODE); });
     $('vBrowse').hidden = MODE !== 'browse'; $('vFace').hidden = MODE !== 'face'; $('vName').hidden = MODE !== 'name';
     var fd = niceDate(HOME.faceUntil);
@@ -544,12 +581,13 @@
     groups.sort(function (a, b) { return (dayIx[a.d] === undefined ? 9 : dayIx[a.d]) - (dayIx[b.d] === undefined ? 9 : dayIx[b.d]) || (a.sort < b.sort ? -1 : a.sort > b.sort ? 1 : 0); });
     LIST = []; groups.forEach(function (g) { LIST = LIST.concat(g.ids); });
     $('secs').innerHTML = groups.map(function (g) {
-      return '<section class="sec"><div class="when">' + esc(g.when) + '</div><h3>' + esc(g.title) + '<span class="n">' + g.ids.length + '</span></h3><div class="grid">' + g.ids.map(function (p) { return tile(p); }).join('') + '</div></section>';
+      return '<section class="sec"><div class="when">' + esc(g.when) + '</div><h3>' + esc(g.title) + '<span class="n">' + g.ids.length + '</span>' +
+        (SEL ? '<button class="lnk all" data-all="' + esc(g.ids.map(function (p) { return p.i; }).join(',')) + '">' + esc(t('selAll')) + '</button>' : '') + '</h3><div class="grid">' + g.ids.map(function (p) { return tile(p); }).join('') + '</div></section>';
     }).join('') || '<p class="count">—</p>';
-    watch($('secs'));
+    watch($('secs')); selPaint();
   }
   $('days').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; DAY = b.getAttribute('data-d'); renderAll(); });
-  $('modes').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; MODE = b.getAttribute('data-m'); renderAll(); });
+  $('modes').addEventListener('click', function (e) { var b = e.target.closest('button[data-m]'); if (!b) return; MODE = b.getAttribute('data-m'); renderAll(); if (MODE === 'face') human(); });
   function resultGrid(el, groups) {
     LIST = []; groups.forEach(function (g) { LIST = LIST.concat(g.items); });
     el.innerHTML = groups.filter(function (g) { return g.items.length; }).map(function (g) {
@@ -659,6 +697,7 @@
   var CUR = -1, FULL = {};
   document.addEventListener('click', function (e) {
     var b = e.target.closest('.ph[data-i]'); if (!b) return;
+    if (SEL) { var sid0 = b.getAttribute('data-i'); if (SEL[sid0]) delete SEL[sid0]; else if (selCount() < 60) SEL[sid0] = true; else toast(t('selMax')); selPaint(); return; }
     var id = b.getAttribute('data-i'); CUR = LIST.findIndex(function (p) { return p.i === id; }); openViewer();
   });
   function openViewer() {
@@ -683,6 +722,16 @@
   var FULL_ORDER = [];
   function getFull(id, pre) {
     if (FULL[id]) return FULL[id];
+    var fp = byId[id];
+    if (fp && fp.vf) {   // straight from Google Drive; the browser keeps it, so looking again costs nothing
+      var u = fastV(fp.vf), fpr = new Promise(function (res) {
+        var im = new Image();
+        im.onload = function () { fpr.done = true; fpr.url = u; if (FAST !== 'ok') { FAST = 'ok'; clearTimeout(fastTimer); } res(u); };
+        im.onerror = function () { fp.vf = null; delete FULL[id]; res(getFull(id, pre)); };
+        im.src = u;
+      });
+      FULL[id] = fpr; return fpr;
+    }
     var pr = call({ op: 'photoView', token: PASS, id: id, pre: !!pre }).then(function (r) {
       if (passGone(r)) { closeViewer(); return ''; }
       if (!r || !r.ok) { delete FULL[id]; if (LIST[CUR] && LIST[CUR].i === id) $('vMsg').textContent = (r && r.error) || ''; return ''; }
@@ -714,38 +763,107 @@
   $('askDone').addEventListener('click', function () { store('isc26-eval-done', '1'); $('evalAsk').hidden = true; });
   $('askLater').addEventListener('click', function () { $('evalAsk').hidden = true; });
   function mb(n) { return n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB'; }
-  /** The original file, full quality, in pieces (the 2048-px copy is only for looking). */
-  var DL_BUSY = false;
-  function downloadOriginal(p) {
-    var b = $('vDl'), parts = [], name = 'ISC2026-' + p.i + '.jpg', mime = 'image/jpeg';
-    DL_BUSY = true; b.disabled = true;
-    var got = 0, total = 1;
+  function bytesOf(b64) { var bin = atob(b64), a = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i); return a; }
+  /** One photo's best file through the script: the original (in pieces, fetched together), else the 2048-px copy. */
+  function fetchFile(p, progress) {
+    var fp = FULL[p.i];
+    if (!p.o && fp && fp.done && /^blob:/.test(fp.url || '')) return fetch(fp.url).then(function (x) { return x.arrayBuffer(); }).then(function (buf) {   // already here from viewing
+      call({ op: 'photoView', token: PASS, id: p.i, dl: 1, head: 1 }).catch(function () {});   // counts the download
+      return { data: new Uint8Array(buf), name: 'ISC2026-' + p.i + '.jpg', mime: 'image/jpeg' };
+    });
+    if (!p.o) return call({ op: 'photoView', token: PASS, id: p.i }).then(function (r) {
+      if (passGone(r)) throw new Error('');
+      if (!r || !r.ok) throw new Error((r && r.error) || 'Please try again.');
+      call({ op: 'photoView', token: PASS, id: p.i, dl: 1, head: 1 }).catch(function () {});   // counts the download
+      return { data: bytesOf(r.b64), name: 'ISC2026-' + p.i + '.jpg', mime: 'image/jpeg' };
+    });
+    var parts = [], name = 'ISC2026-' + p.i + '.jpg', mime = 'image/jpeg', got = 0, total = 1;
     var one = function (k) {
       return call({ op: 'photoOriginal', token: PASS, id: p.i, part: k }).then(function (r) {
         if (passGone(r)) throw new Error('');
         if (!r || !r.ok) throw new Error((r && r.error) || 'Please try again.');
         name = r.name || name; mime = r.mime || mime; total = r.parts;
-        var bin = atob(r.b64), a = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i);
-        parts[k] = a; got++;
-        b.textContent = t('download') + ' ' + Math.round(got / total * 100) + '%';
+        parts[k] = bytesOf(r.b64); got++; if (progress) progress(got / total);
         return r.parts;
       });
     };
-    // the first piece says how many there are; the rest come together
-    var all = function () { return one(0).then(function (n) { var rest = []; for (var k = 1; k < n; k++) rest.push(one(k)); return Promise.all(rest); }); };
-    b.textContent = t('download') + ' 0%';
-    all().then(function () { var u = URL.createObjectURL(new Blob(parts, { type: mime })); saveBlobUrl(u, name); setTimeout(function () { URL.revokeObjectURL(u); }, 60000); })
-      .catch(function (e) { if (e && e.message) toast(e.message); })
-      .then(function () { DL_BUSY = false; b.disabled = false; dlLabel(); });
+    return one(0).then(function (n) { var rest = []; for (var k = 1; k < n; k++) rest.push(one(k)); return Promise.all(rest); })
+      .then(function () { var len = 0; parts.forEach(function (x) { len += x.length; }); var all = new Uint8Array(len), at = 0; parts.forEach(function (x) { all.set(x, at); at += x.length; }); return { data: all, name: name, mime: mime }; });
   }
+  /** The original straight from Google Drive (fast): a hidden frame starts the download and the page stays. */
+  function driveDownload(p) {
+    var f = document.createElement('iframe'); f.style.display = 'none'; f.src = fastO(p.of); document.body.appendChild(f);
+    setTimeout(function () { f.remove(); }, 120000);
+    call({ op: 'photoView', token: PASS, id: p.i, dl: 1, head: 1 }).catch(function () {});   // counts the download
+  }
+  /** A .zip of several files (stored as they are: photos do not shrink further). */
+  var CRC = null;
+  function crc32(a) {
+    if (!CRC) { CRC = new Uint32Array(256); for (var n = 0; n < 256; n++) { var c = n; for (var k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; CRC[n] = c >>> 0; } }
+    var x = 0xFFFFFFFF; for (var i = 0; i < a.length; i++) x = CRC[(x ^ a[i]) & 255] ^ (x >>> 8); return (x ^ 0xFFFFFFFF) >>> 0;
+  }
+  function makeZip(files) {
+    var chunks = [], dir = [], off = 0, enc = function (t) { return new TextEncoder().encode(t); };
+    var u16 = function (v) { return [v & 255, (v >>> 8) & 255]; }, u32 = function (v) { return [v & 255, (v >>> 8) & 255, (v >>> 16) & 255, (v >>> 24) & 255]; };
+    files.forEach(function (f) {
+      var nm = enc(f.name), crc = crc32(f.data), sz = f.data.length;
+      var head = [].concat(u32(0x04034b50), u16(20), u16(0x0800), u16(0), u16(0), u16(0), u32(crc), u32(sz), u32(sz), u16(nm.length), u16(0));
+      chunks.push(new Uint8Array(head), nm, f.data);
+      dir.push(new Uint8Array([].concat(u32(0x02014b50), u16(20), u16(20), u16(0x0800), u16(0), u16(0), u16(0), u32(crc), u32(sz), u32(sz), u16(nm.length), u16(0), u16(0), u16(0), u16(0), u32(0), u32(off))), nm);
+      off += head.length + nm.length + sz;
+    });
+    var dirLen = 0; dir.forEach(function (d) { dirLen += d.length; });
+    var end = new Uint8Array([].concat(u32(0x06054b50), u16(0), u16(0), u16(files.length), u16(files.length), u32(dirLen), u32(off), u16(0)));
+    return new Blob(chunks.concat(dir, [end]), { type: 'application/zip' });
+  }
+  var DL_BUSY = false;
   function dlLabel() { var p = LIST[CUR]; if (!DL_BUSY) $('vDl').textContent = t('download') + (p && p.o > 1 ? ' · ' + mb(p.o) : ''); }
   $('vDl').addEventListener('click', function () {
     var p = LIST[CUR], b = this; if (!p || DL_BUSY) return;
-    if (p.o) return downloadOriginal(p);
-    // no original kept for this photo: the 2048-px copy, which is already here
-    if (FULL[p.i] && FULL[p.i].done) saveBlobUrl(FULL[p.i].url, 'ISC2026-' + p.i + '.jpg');
-    else { b.disabled = true; getFull(p.i).then(function (u) { if (u) saveBlobUrl(u, 'ISC2026-' + p.i + '.jpg'); }).then(function () { b.disabled = false; }); }
-    call({ op: 'photoView', token: PASS, id: p.i, dl: 1, head: 1 }).catch(function () {});   // only counts the download
+    if (p.of && FAST === 'ok') { driveDownload(p); askEval(); return; }   // only once Drive has answered on this network (a blocked frame cannot be noticed)
+    DL_BUSY = true; b.disabled = true; b.textContent = t('download') + ' 0%';
+    fetchFile(p, function (x) { b.textContent = t('download') + ' ' + Math.round(x * 100) + '%'; })
+      .then(function (f) { var u = URL.createObjectURL(new Blob([f.data], { type: f.mime })); saveBlobUrl(u, f.name); setTimeout(function () { URL.revokeObjectURL(u); }, 60000); })
+      .catch(function (e) { if (e && e.message) toast(e.message); })
+      .then(function () { DL_BUSY = false; b.disabled = false; dlLabel(); });
+  });
+
+  /* ---- choosing several photos to download at once ---- */
+  var SEL = null;   // null = not choosing; else { id: true }
+  function selCount() { return SEL ? Object.keys(SEL).length : 0; }
+  function selPaint() {
+    document.body.classList.toggle('sel', !!SEL);
+    $('selBar').hidden = !SEL;
+    if (!SEL) { document.querySelectorAll('.ph.on').forEach(function (b) { b.classList.remove('on'); }); return; }
+    document.querySelectorAll('.ph[data-i]').forEach(function (b) { b.classList.toggle('on', !!SEL[b.getAttribute('data-i')]); });
+    var n = selCount(); $('selN').textContent = t('selN', { n: n }); $('selDl').disabled = !n;
+  }
+  $('selBtn').addEventListener('click', function () { SEL = SEL ? null : {}; if (MODE === 'browse') renderBrowse(); selPaint(); if (SEL) toast(t('selHint')); });
+  $('selCancel').addEventListener('click', function () { SEL = null; selPaint(); });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('[data-all]'); if (!a || !SEL) return;
+    var ids = (a.getAttribute('data-all') || '').split(','), on = ids.every(function (id) { return SEL[id]; });
+    ids.forEach(function (id) { if (on) delete SEL[id]; else if (selCount() < 60) SEL[id] = true; }); selPaint();
+  });
+  $('selDl').addEventListener('click', function () {
+    var list = Object.keys(SEL || {}).map(function (id) { return byId[id]; }).filter(Boolean);
+    if (!list.length) return;
+    var b = this, files = [], k = 0, done = 0;
+    b.disabled = true;
+    // one .zip, originals at full quality; three photos on the way at a time
+    $('selN').textContent = t('selPrep', { k: 0, n: list.length });
+    var worker = function () {
+      if (k >= list.length) return Promise.resolve();
+      var p = list[k++];
+      return fetchFile(p).then(function (f) { files.push(f); }, function () {})
+        .then(function () { done++; $('selN').textContent = t('selPrep', { k: done, n: list.length }); return worker(); });
+    };
+    Promise.all([worker(), worker(), worker()]).then(function () {
+      if (files.length === 1) { var u = URL.createObjectURL(new Blob([files[0].data], { type: files[0].mime })); saveBlobUrl(u, files[0].name); setTimeout(function () { URL.revokeObjectURL(u); }, 60000); }
+      else if (files.length > 1) { var z = URL.createObjectURL(makeZip(files)); saveBlobUrl(z, 'ISC2026-photos-' + files.length + '.zip'); setTimeout(function () { URL.revokeObjectURL(z); }, 120000); }
+      if (files.length < list.length) toast(t('selSome', { n: list.length - files.length }));
+      b.disabled = false; SEL = null; selPaint();
+    });
   });
   /* a press on a thumbnail starts the fetch before the click lands */
   document.addEventListener('pointerdown', function (e) { var b = e.target.closest && e.target.closest('.ph[data-i]'); if (b && PASS) getFull(b.getAttribute('data-i')); }, { passive: true });
