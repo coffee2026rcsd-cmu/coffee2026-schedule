@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<meta name="theme-color" content="#f7f5f1">
+<link rel="icon" type="image/png" href="../brand/favicon.png">
+<title>Certificate · 3rd International Symposium on Coffee</title>
+<style>
+  :root{--bg:#f7f5f1;--surface:#fff;--soft:#efe9e1;--ink:#1d1a16;--ink-2:#4b443c;--ink-3:#7d746a;--line:#e8e2d9;--accent:#8a5a2b;--bad:#9b2c2c}
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--bg);color:var(--ink);font:16px/1.55 "Helvetica Neue",Helvetica,Arial,"Noto Sans Thai","PingFang SC","Microsoft YaHei",sans-serif}
+  button,input{font:inherit;color:inherit}
+  .wrap{max-width:860px;margin:0 auto;padding:max(28px,env(safe-area-inset-top)) 22px 70px}
+  .top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+  .eyebrow{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+  .eyebrow a{color:inherit;text-decoration:none}
+  h1{font-size:30px;margin:8px 0 6px;line-height:1.15;font-weight:600;letter-spacing:-.015em}
+  .langs{display:flex;gap:4px}
+  .langs button{white-space:nowrap;border:0;background:none;color:var(--ink-3);font-size:13px;padding:4px 8px;border-radius:999px;cursor:pointer}
+  .langs button[aria-pressed=true]{background:var(--soft);color:var(--ink)}
+  .card{background:#fbf8f3;border-radius:6px;padding:46px 52px 40px;margin:28px 0 22px;aspect-ratio:1.414/1;display:flex;flex-direction:column;justify-content:center}
+  .card .k{color:var(--accent);font-weight:700;letter-spacing:.06em;font-size:14px}
+  .card .c{color:var(--ink-3);font-size:13px;margin-top:14px}
+  .card .n{font-size:clamp(24px,4.6vw,40px);font-weight:700;line-height:1.15;margin:4px 0 14px}
+  .card .t{color:var(--ink-2);font-size:clamp(13px,1.9vw,15.5px)}
+  .card .e{color:var(--ink-3);font-size:11.5px;margin-top:18px}
+  .btn{border:0;border-radius:999px;padding:12px 24px;font-weight:600;cursor:pointer;background:var(--accent);color:#fff;font-size:15px}
+  .btn.ghost{background:var(--surface);color:var(--ink)}
+  .btn:disabled{opacity:.55;cursor:default}
+  .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .lnk{border:0;background:none;padding:0;color:var(--ink-2);font-weight:600;cursor:pointer;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+  .q{width:100%;max-width:420px;padding:12px 18px;border-radius:999px;border:0;background:var(--surface);font-size:16px;outline:none}
+  .q:focus{box-shadow:0 0 0 2px var(--accent)}
+  .small{font-size:13px;color:var(--ink-3)}
+  .err{color:var(--bad);font-size:14px;margin-top:10px;min-height:20px}
+  .ok{color:#1f7a4a;font-size:14px;margin-top:10px}
+  .msg{max-width:600px;margin:9vh 0 0}
+  .msg h2{font-size:22px;font-weight:600;margin:0 0 10px}
+  .msg p{color:var(--ink-2)}
+  .spin{display:inline-block;width:16px;height:16px;border:2px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:r .8s linear infinite;vertical-align:-3px;margin-right:8px}
+  @keyframes r{to{transform:rotate(360deg)}}
+  .more{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--ink-2)}
+  .more a{color:var(--ink-2)}
+  [hidden]{display:none!important}
+  @media (max-width:640px){ h1{font-size:25px} .card{padding:26px 24px;aspect-ratio:auto} .top{flex-direction:column-reverse;gap:6px} .langs{align-self:flex-end} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <div class="eyebrow"><a href="../">3rd International Symposium on Coffee · 27–28 Nov 2026</a></div>
+      <h1 data-t="title">Your certificate</h1>
+    </div>
+    <div class="langs" id="langs"><button data-l="en">EN</button><button data-l="th">ไทย</button><button data-l="zh">中文</button></div>
+  </div>
+
+  <div id="loading" class="msg"><span class="spin"></span><span data-t="loading">Loading…</span></div>
+
+  <div id="mine" hidden>
+    <div class="card" id="card">
+      <div class="k" id="cKind"></div>
+      <div class="c" data-t="certify">This is to certify that</div>
+      <div class="n" id="cName"></div>
+      <div class="t" id="cText"></div>
+      <div class="e">3rd International Symposium on Coffee · 27–28 November 2026 · Faculty of Social Sciences, Chiang Mai University</div>
+    </div>
+    <div class="row"><button class="btn" id="dl" data-t="dl">Download certificate (PDF)</button><span class="small" id="dlNote"></span></div>
+    <p class="small" style="margin-top:18px"><span data-t="spell">Is your name spelled the way you want it on the certificate?</span> <button class="lnk" id="fix" data-t="fix">Change it</button></p>
+    <div id="fixBox" hidden>
+      <div class="row"><input class="q" id="nameIn" maxlength="90" autocomplete="name"><button class="btn ghost" id="nameSave" data-t="save">Save</button></div>
+      <div class="small" id="left"></div>
+      <div class="err" id="nameErr"></div>
+    </div>
+    <div class="err" id="dlErr"></div>
+  </div>
+
+  <div id="none" class="msg" hidden>
+    <h2 id="noneH"></h2>
+    <p id="noneP"></p>
+  </div>
+
+  <div id="ask" class="msg" hidden>
+    <h2 id="askH" data-t="askH">Get your certificate link</h2>
+    <p data-t="askP">Your personal link is in the thank-you email. Lost it? Type the email you registered with and we will send it again.</p>
+    <div class="row"><input class="q" id="mail" type="email" autocomplete="email" data-ph="mailPh" placeholder="Your email"><button class="btn" id="send" data-t="send">Send my link</button></div>
+    <div class="ok" id="sent" hidden data-t="sent">If this email is on our list, the link is on its way. Please check your inbox (and the spam folder).</div>
+    <div class="err" id="sendErr"></div>
+  </div>
+
+  <div class="more" id="more" hidden><span data-t="moreP">While you are here:</span> <a href="../photos/" data-t="photos">find your photos</a><span id="evalSep" hidden> · </span><a href="#" id="evalA" data-t="eval" target="_blank" rel="noopener" hidden>share your thoughts in the evaluation</a></div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var API = 'https://script.google.com/macros/s/AKfycbxX_SZjeewSaR6e5FmH4Kvwq-iw9PWhLZSzk18p_3Hp5ATs8v8xcxHJqdWfollVmS0m/exec';
+  var T = {
+    en: {},
+    th: { title: 'ใบประกาศนียบัตร', loading: 'กำลังโหลด…', certify: 'ขอรับรองว่า', dl: 'ดาวน์โหลดใบประกาศ (PDF)', spell: 'ชื่อสะกดถูกต้องตามที่ต้องการให้ปรากฏหรือไม่?', fix: 'แก้ไข',
+          save: 'บันทึก', askH: 'ขอลิงก์รับใบประกาศ', askP: 'ลิงก์ส่วนตัวอยู่ในอีเมลขอบคุณ ถ้าหาไม่เจอ ใส่อีเมลที่ใช้ลงทะเบียน เราจะส่งให้อีกครั้ง', send: 'ส่งลิงก์ให้ฉัน', mailPh: 'อีเมลของคุณ',
+          sent: 'ถ้าอีเมลนี้อยู่ในรายชื่อ เราได้ส่งลิงก์ไปแล้ว โปรดตรวจกล่องจดหมาย (และโฟลเดอร์สแปม)', moreP: 'ระหว่างนี้:', photos: 'ค้นหาภาพของคุณ', eval: 'ร่วมทำแบบประเมิน',
+          making: 'กำลังสร้างใบประกาศ (ครั้งแรกประมาณ 10 วินาที)…', left: 'แก้ชื่อได้อีก {n} ครั้ง', noLeft: 'แก้ชื่อครบแล้ว หากยังไม่ถูกต้อง โปรดตอบกลับอีเมล',
+          typeH: 'ไม่มีใบประกาศสำหรับการลงทะเบียนนี้', typeP: 'ใบประกาศมอบให้ผู้นำเสนอบทความ ผู้ดำเนินรายการ ผู้วิจารณ์ วิทยากร และคณะทำงาน หากคิดว่าเป็นความผิดพลาด โปรดตอบกลับอีเมล',
+          ciH: 'ไม่พบบันทึกการเช็คอินของคุณ', ciP: 'ใบประกาศให้เฉพาะผู้ที่ลงทะเบียนหน้างานในวันที่ 27 หรือ 28 พฤศจิกายน หากคุณมาร่วมงานแล้ว โปรดตอบกลับอีเมล ทีมงานจะตรวจสอบให้',
+          closedH: 'ยังเปิดรับใบประกาศไม่ได้', closedP: 'โปรดกลับมาอีกครั้งในอีกไม่กี่วัน' },
+    zh: { title: '您的证书', loading: '加载中…', certify: '兹证明', dl: '下载证书（PDF）', spell: '证书上的姓名拼写是否正确？', fix: '修改', save: '保存',
+          askH: '获取证书链接', askP: '您的个人链接在感谢邮件中。找不到？请输入注册时使用的邮箱，我们会重新发送。', send: '发送链接', mailPh: '您的邮箱',
+          sent: '如果此邮箱在我们的名单上，链接已发出。请查看收件箱（及垃圾邮件文件夹）。', moreP: '顺便：', photos: '查找您的照片', eval: '填写评估',
+          making: '正在生成证书（首次约 10 秒）…', left: '还可修改 {n} 次', noLeft: '姓名修改次数已用完。如仍需更正，请回复邮件。',
+          typeH: '此注册没有证书', typeP: '证书颁发给论文报告人、主持人、评议人、演讲嘉宾和组织团队。如有疑问，请回复邮件。',
+          ciH: '没有找到您的签到记录', ciP: '证书仅颁发给 11 月 27 日或 28 日现场签到的参与者。如您确实出席，请回复邮件，我们会核查。',
+          closedH: '证书尚未开放', closedP: '请过几天再来。' }
+  };
+  var EN = { making: 'Making your certificate (about 10 seconds the first time)…', left: 'You can change it {n} more time(s).', noLeft: 'The name has been changed already. If it still needs fixing, please reply to the email.',
+    typeH: 'There is no certificate for this registration', typeP: 'Certificates go to paper presenters, chairs, discussants, moderators, speakers and the organizing team. If you think this is a mistake, please reply to the email.',
+    ciH: 'We have no check-in record for you', ciP: 'Certificates are for those who checked in at the registration desk on 27 or 28 November. If you were there, please reply to the email and we will check.',
+    closedH: 'Certificates are not available yet', closedP: 'Please come back in a few days.' };
+  var lang = 'en';
+  try { lang = localStorage.getItem('isc26-lang') || ((navigator.language || '').slice(0, 2) === 'th' ? 'th' : (navigator.language || '').slice(0, 2) === 'zh' ? 'zh' : 'en'); } catch (e) {}
+  function $(id) { return document.getElementById(id); }
+  function t(k, v) { var s = (T[lang] && T[lang][k]) || EN[k] || k; if (v) Object.keys(v).forEach(function (x) { s = s.split('{' + x + '}').join(v[x]); }); return s; }
+  document.querySelectorAll('[data-t]').forEach(function (e) { e.__en = e.textContent; });
+  function applyLang() {
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-t]').forEach(function (e) { e.textContent = (T[lang] && T[lang][e.getAttribute('data-t')]) || e.__en; });
+    document.querySelectorAll('[data-ph]').forEach(function (e) { if (e.__ph === undefined) e.__ph = e.placeholder; e.placeholder = (T[lang] && T[lang][e.getAttribute('data-ph')]) || e.__ph; });
+    document.querySelectorAll('#langs button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-l') === lang); });
+    if (INFO) paint();
+  }
+  $('langs').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; lang = b.getAttribute('data-l'); try { localStorage.setItem('isc26-lang', lang); } catch (x) {} applyLang(); });
+  function show(id) { ['loading', 'mine', 'none', 'ask'].forEach(function (x) { $(x).hidden = x !== id; }); }
+  function call(req) { return fetch(API, { method: 'POST', body: JSON.stringify(req), credentials: 'omit', referrerPolicy: 'no-referrer' }).then(function (r) { return r.json(); }); }
+  var tok = (new URLSearchParams(location.search).get('t') || '').trim(), INFO = null;
+
+  function paint() {
+    var r = INFO;
+    if (!r.eligible) {
+      show('none');
+      $('noneH').textContent = t(r.why === 'checkin' ? 'ciH' : 'typeH'); $('noneP').textContent = t(r.why === 'checkin' ? 'ciP' : 'typeP');
+      return;
+    }
+    show('mine');
+    $('cKind').textContent = r.kind; $('cName').textContent = r.name; $('cText').textContent = r.text;
+    $('left').textContent = r.changesLeft > 0 ? t('left', { n: r.changesLeft }) : t('noLeft');
+    $('fix').hidden = false; $('nameSave').disabled = r.changesLeft <= 0;
+  }
+  function start() {
+    if (!tok) { show('ask'); $('more').hidden = false; return; }
+    call({ op: 'certInfo', t: tok }).then(function (r) {
+      $('more').hidden = false;
+      if (r && r.closed) { show('none'); $('noneH').textContent = t('closedH'); $('noneP').textContent = t('closedP'); return; }
+      if (!r || !r.ok) { show('ask'); $('sendErr').textContent = (r && r.error) || ''; return; }
+      INFO = r; paint();
+      if (r.formUrl) { $('evalA').href = r.formUrl; $('evalA').hidden = false; $('evalSep').hidden = false; }
+    }, function () { show('ask'); });
+  }
+  $('fix').addEventListener('click', function () { $('fixBox').hidden = false; $('nameIn').value = INFO.name; $('nameIn').focus(); });
+  $('nameSave').addEventListener('click', function () {
+    var b = this; b.disabled = true; $('nameErr').textContent = '';
+    call({ op: 'certName', t: tok, name: $('nameIn').value }).then(function (r) {
+      b.disabled = false;
+      if (!r || !r.ok) { $('nameErr').textContent = (r && r.error) || 'Please try again.'; return; }
+      INFO.name = r.name; INFO.changesLeft = Math.max(0, INFO.changesLeft - 1); $('fixBox').hidden = true; paint();
+    }, function () { b.disabled = false; $('nameErr').textContent = 'Please try again.'; });
+  });
+  $('dl').addEventListener('click', function () {
+    var b = this; b.disabled = true; $('dlErr').textContent = ''; $('dlNote').innerHTML = '<span class="spin"></span>' + t('making');
+    call({ op: 'certPdf', t: tok }).then(function (r) {
+      b.disabled = false; $('dlNote').textContent = '';
+      if (!r || !r.ok) { $('dlErr').textContent = (r && r.error) || 'Please try again.'; return; }
+      var bin = atob(r.b64), a = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i);
+      var u = URL.createObjectURL(new Blob([a], { type: 'application/pdf' })), x = document.createElement('a');
+      x.href = u; x.download = r.name || 'certificate.pdf'; document.body.appendChild(x); x.click(); x.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 60000);
+      $('dlNote').textContent = 'No. ' + (r.no || '');
+    }, function () { b.disabled = false; $('dlNote').textContent = ''; $('dlErr').textContent = 'Please try again.'; });
+  });
+  $('send').addEventListener('click', function () {
+    var b = this; b.disabled = true; $('sendErr').textContent = ''; $('sent').hidden = true;
+    call({ op: 'certSend', email: $('mail').value }).then(function (r) {
+      b.disabled = false;
+      if (r && r.ok) $('sent').hidden = false; else $('sendErr').textContent = (r && r.error) || 'Please try again.';
+    }, function () { b.disabled = false; $('sendErr').textContent = 'Please try again.'; });
+  });
+  applyLang();
+  start();
+})();
+</script>
+</body>
+</html>
